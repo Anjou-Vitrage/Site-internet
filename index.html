@@ -4,310 +4,308 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>ANJOU VITRAGE — Remplacement Pare-Brise 100 % à Domicile (7j/7) • Grand Ouest</title>
-  <meta name="description" content="Remplacement de pare-brise 100 % à domicile dans tout le Grand Ouest, 7j/7. De 100 € à 300 € offerts, zéro surfacturation, gestion toutes assurances. Tél : 07 44 22 96 59." />
+  <title>ANJOU VITRAGE</title>
+  <meta name="description" content="ANJOU VITRAGE — Remplacement de pare-brise 7j/7 à domicile dans le Grand Ouest. De 100 € à 300 € offerts en chèque cadeau, zéro surfacturation, toutes assurances." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     html { scroll-behavior: smooth; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
 
-  <!-- BARRE DE NAVIGATION -->
-  <header class="bg-slate-950 text-white sticky top-0 z-40 border-b border-slate-800/80 backdrop-blur">
+  <!-- EN-TÊTE -->
+  <header class="bg-slate-950 text-white sticky top-0 z-40 border-b border-slate-800">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-3">
-        <div class="bg-white p-1.5 rounded-xl shadow-xs">
+      <a href="#accueil" class="flex items-center gap-3 shrink-0">
+        <div class="bg-white p-1.5 rounded-xl">
           <img src="anjouvitrage.png" alt="ANJOU VITRAGE" class="h-9 w-auto object-contain" />
         </div>
-        <div>
-          <span class="font-extrabold text-base tracking-wide block leading-none">ANJOU VITRAGE</span>
-          <span class="text-[11px] text-emerald-400 font-semibold">À domicile 7j/7 • Grand Ouest</span>
-        </div>
+        <span class="font-extrabold text-base sm:text-lg tracking-wide">ANJOU VITRAGE</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
-        <a href="#offre" class="hover:text-white transition">Offre 100€–300€</a>
-        <a href="#fonctionnement" class="hover:text-white transition">Comment ça marche</a>
-        <a href="#zone" class="hover:text-white transition">Grand Ouest</a>
-        <a href="#devis" class="hover:text-white transition">Devis / RDV</a>
+      <nav class="hidden lg:flex items-center gap-5 text-xs sm:text-sm font-semibold text-slate-300">
+        <a href="#accueil" class="hover:text-white transition">Accueil</a>
+        <a href="#offre-cheque-cadeau" class="hover:text-white transition">Offre 100€–300€</a>
+        <a href="#prendre-rdv" class="hover:text-white transition">Prendre RDV</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+        <a href="#nous-contacter" class="hover:text-white transition">Nous contacter</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="tel:0744229659" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow transition">
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="tel:0744229659" class="px-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl transition">
           📞 07 44 22 96 59
         </a>
-        <a href="#devis" class="hidden sm:inline-block px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl transition">
+        <a href="#prendre-rdv" class="px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl transition">
           Prendre RDV
         </a>
       </div>
     </div>
+
+    <!-- Barre d'onglets rapide sur mobile / tablette -->
+    <div class="lg:hidden border-t border-slate-800/90 bg-slate-900/95 px-3 py-2 flex items-center gap-2 overflow-x-auto text-xs font-bold">
+      <a href="#accueil" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white whitespace-nowrap">Accueil</a>
+      <a href="#offre-cheque-cadeau" class="px-3 py-1.5 rounded-lg bg-slate-800 text-emerald-300 whitespace-nowrap">Offre 100€–300€</a>
+      <a href="#prendre-rdv" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white whitespace-nowrap">Prendre RDV</a>
+      <a href="#faq" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 whitespace-nowrap">FAQ</a>
+      <a href="#nous-contacter" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 whitespace-nowrap">Nous contacter</a>
+    </div>
   </header>
 
-  <!-- HERO / ACCUEIL -->
-  <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white py-14 sm:py-20 px-4">
+  <!-- PAGE PRINCIPALE : PRINCIPE & OFFRE -->
+  <section id="accueil" class="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white py-14 sm:py-20 px-4">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex flex-wrap items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 px-3.5 py-1.5 rounded-full text-xs font-bold">
-          <span>✓ 100 % à domicile</span>
+          <span>✓ Remplacement 7j/7 à domicile</span>
           <span>•</span>
-          <span>✓ Intervention 7j/7</span>
+          <span>✓ Grand Ouest</span>
           <span>•</span>
           <span>✓ Zéro surfacturation</span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
-          Votre pare-brise remplacé <span class="text-emerald-400">chez vous 7j/7</span>, avec <span class="text-blue-400">100 € à 300 € offerts</span>.
+          De <span class="text-emerald-400">100 € à 300 € offerts</span> pour votre remplacement de pare-brise.
         </h1>
 
         <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          <strong>ANJOU VITRAGE</strong> intervient uniquement à domicile ou sur votre lieu de travail dans tout le <strong>Grand Ouest</strong>. Pas de local, pas de déplacement inutile : nous venons à vous <strong>7j/7</strong> et gérons votre dossier avec <strong>toutes les assurances</strong>.
+          Le principe est simple : nous intervenons <strong>7j/7 à domicile</strong> dans tout le <strong>Grand Ouest</strong>, avec <strong>gestion complète auprès de toutes les assurances</strong>. Nous ne surfacturons pas (aucun risque de reste à charge lié à une surfacturation) et nous préférons reverser l'avantage directement aux clients plutôt que de faire des cadeaux aux assurances pour obtenir des rendez-vous.
         </p>
 
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#devis" class="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-2xl shadow-lg text-sm sm:text-base transition">
-            Demander un RDV 7j/7
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#prendre-rdv" class="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-2xl shadow-lg text-sm sm:text-base transition">
+            Prendre rendez-vous
           </a>
-          <a href="tel:0744229659" class="px-6 py-3.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold rounded-2xl text-sm sm:text-base transition">
-            Appeler le 07 44 22 96 59
+          <a href="#faq-comment-est-ce-possible" class="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-2xl shadow-lg text-sm sm:text-base transition">
+            Comment est-ce possible ?
           </a>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800 text-xs sm:text-sm">
-          <div>
-            <p class="font-extrabold text-emerald-400 text-lg sm:text-xl">100 € – 300 €</p>
-            <p class="text-slate-400">Offerts par remplacement</p>
-          </div>
-          <div>
-            <p class="font-extrabold text-white text-lg sm:text-xl">7j / 7</p>
-            <p class="text-slate-400">Partout en Grand Ouest</p>
-          </div>
-          <div>
-            <p class="font-extrabold text-blue-400 text-lg sm:text-xl">0 €</p>
-            <p class="text-slate-400">De surfacturation abusive</p>
-          </div>
         </div>
       </div>
 
-      <!-- CARTE MISE EN AVANT DE L'ENGAGEMENT -->
       <div class="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between border-b pb-3">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">Notre engagement client</span>
-          <span class="text-xs font-bold text-emerald-700">Toutes assurances</span>
-        </div>
-
-        <h2 class="text-xl font-extrabold text-slate-950">Pourquoi donner aux assurances quand on peut vous récompenser ?</h2>
-
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
+          Le principe ANJOU VITRAGE
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950">
+          Donner aux clients plutôt qu'aux assurances
+        </h2>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Plutôt que de faire des cadeaux ou des concessions aux assurances pour obtenir des rendez-vous, <strong>ANJOU VITRAGE</strong> préfère reverser directement <strong>de 100 € à 300 € à ses clients</strong> pour chaque remplacement de pare-brise.
+          Plutôt que d'arroser les compagnies d'assurance pour qu'elles nous envoient des rendez-vous, <strong>ANJOU VITRAGE</strong> offre <strong>de 100 € à 300 €</strong> (en chèque cadeau au choix du client) pour chaque remplacement de pare-brise.
         </p>
-
-        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1.5">
-          <p class="text-xs font-extrabold uppercase text-emerald-900">Zéro surfacturation</p>
-          <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
-            <strong>Nous ne surfacturons pas</strong> : aucun gonflement de facture, donc <strong>pas de risque de reste à charge</strong> lié à une surfacturation. Tout est clair, transparent et géré avec votre assurance.
-          </p>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5 text-sm">
+          <p class="font-bold text-slate-900">✓ Zéro surfacturation</p>
+          <p class="text-slate-600 text-xs sm:text-sm">Pas de facture gonflée, donc pas de risque de reste à charge dû à une surfacturation.</p>
+          <p class="font-bold text-slate-900 pt-1">✓ Toutes assurances • 7j/7 • Grand Ouest</p>
+          <p class="text-slate-600 text-xs sm:text-sm">Intervention 100 % à domicile ou sur votre lieu de travail dans tout le Grand Ouest.</p>
         </div>
-
-        <ul class="space-y-2 text-sm font-medium text-slate-700 pt-1">
-          <li>✓ Intervention <strong>100 % à domicile</strong> ou au travail</li>
-          <li>✓ Disponible <strong>7j/7</strong> dans tout le <strong>Grand Ouest</strong></li>
-          <li>✓ Démarches et gestion avec <strong>toutes les assurances</strong></li>
-        </ul>
       </div>
     </div>
   </section>
 
-  <!-- SECTION OFFRE & TRANSPARENCE -->
-  <section id="offre" class="py-16 px-4 max-w-6xl mx-auto space-y-8">
-    <div class="text-center max-w-2xl mx-auto space-y-2">
-      <p class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Avantage direct & transparence</p>
-      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">De 100 € à 300 € offerts pour tout remplacement</h2>
-      <p class="text-sm sm:text-base text-slate-600">
-        Un service de proximité simple, rapide et honnête : vous choisissez librement votre réparateur vitrage, et vous profitez de l'avantage directement.
+  <!-- ONGLET / SECTION OFFRE 100 € À 300 € -->
+  <section id="offre-cheque-cadeau" class="py-16 px-4 max-w-6xl mx-auto space-y-8">
+    <div class="max-w-3xl space-y-2">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Offre 100 € à 300 €</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+        100 € à 300 € en chèque cadeau au choix du client
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Pour tout remplacement de pare-brise réalisé par <strong>ANJOU VITRAGE</strong>, vous profitez d'un avantage de <strong>100 € à 300 €</strong> remis sous forme de <strong>chèque cadeau au choix du client</strong>.
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-3">
-        <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-lg">€</div>
-        <h3 class="font-extrabold text-lg">100 € à 300 € offerts</h3>
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-2.5">
+        <h3 class="font-extrabold text-lg text-slate-900">Pourquoi un chèque cadeau et pas de l'argent ?</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Pour tout remplacement de pare-brise, bénéficiez d'un avantage de <strong>100 € à 300 €</strong>. Nous préférons offrir à nos clients plutôt que d'arroser les assurances pour qu'elles nous envoient des rendez-vous.
+          Donner de l'argent directement (espèces, virement ou chèque en banque) n'est pas autorisé / hors cadre dans ce type d'opération. C'est pour cela que l'offre est proposée sous forme de <strong>chèque cadeau au choix du client</strong>.
         </p>
       </div>
 
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-3">
-        <div class="w-11 h-11 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-lg">0%</div>
-        <h3 class="font-extrabold text-lg">Aucune surfacturation</h3>
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-2.5">
+        <h3 class="font-extrabold text-lg text-slate-900">Au choix du client</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Nous ne pratiquons <strong>aucune surfacturation</strong>. Vous n'avez pas à craindre de dérive tarifaire ni de risque de reste à charge lié à une facture gonflée.
+          Le chèque cadeau (de <strong>100 € à 300 €</strong> selon l'intervention) est choisi selon vos envies afin que l'avantage vous soit directement utile après le remplacement de votre pare-brise.
         </p>
       </div>
 
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-3">
-        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-lg">7/7</div>
-        <h3 class="font-extrabold text-lg">Toutes assurances & 7j/7</h3>
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-2.5">
+        <h3 class="font-extrabold text-lg text-slate-900">Zéro surfacturation & toutes assurances</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Quelle que soit votre compagnie d'assurance, nous vous accompagnons dans la gestion de votre dossier et intervenons <strong>7j/7</strong> à l'adresse de votre choix.
+          Nous ne surfacturons pas : vous n'avez pas de risque de reste à charge lié à une surfacturation, et nous gérons votre dossier avec <strong>toutes les assurances</strong>, <strong>7j/7 à domicile</strong> dans le <strong>Grand Ouest</strong>.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- COMMENT ÇA MARCHE -->
-  <section id="fonctionnement" class="bg-white border-y border-slate-200 py-16 px-4">
-    <div class="max-w-6xl mx-auto space-y-8">
-      <div class="max-w-2xl space-y-2">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Simple & sans contrainte</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Comment se passe votre intervention à domicile ?</h2>
-        <p class="text-sm sm:text-base text-slate-600">
-          Nous n'avons pas de local : c'est notre unité mobile qui se déplace jusqu'à vous, 7j/7, partout dans le Grand Ouest.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-1.5">
-          <span class="text-xs font-extrabold text-blue-600">ÉTAPE 1</span>
-          <h3 class="font-bold text-base">Contact 7j/7</h3>
-          <p class="text-xs sm:text-sm text-slate-600">Appelez le <strong>07 44 22 96 59</strong> ou envoyez votre demande en ligne avec votre immatriculation et votre assurance.</p>
-        </div>
-        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-1.5">
-          <span class="text-xs font-extrabold text-blue-600">ÉTAPE 2</span>
-          <h3 class="font-bold text-base">Gestion assurance</h3>
-          <p class="text-xs sm:text-sm text-slate-600">Gestion complète du dossier avec <strong>toutes les assurances</strong>, sans surfacturation.</p>
-        </div>
-        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-1.5">
-          <span class="text-xs font-extrabold text-blue-600">ÉTAPE 3</span>
-          <h3 class="font-bold text-base">Pose à domicile</h3>
-          <p class="text-xs sm:text-sm text-slate-600">Remplacement soigné directement chez vous ou sur votre lieu de travail, <strong>7j/7</strong>.</p>
-        </div>
-        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-1.5">
-          <span class="text-xs font-extrabold text-emerald-600">ÉTAPE 4</span>
-          <h3 class="font-bold text-base">100 € à 300 € offerts</h3>
-          <p class="text-xs sm:text-sm text-slate-600">Vous repartez avec votre vitrage neuf et votre avantage client de <strong>100 € à 300 €</strong>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ZONE D'INTERVENTION GRAND OUEST -->
-  <section id="zone" class="py-16 px-4 max-w-6xl mx-auto">
-    <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-3">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">100 % Mobile • Sans local</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold">Intervention à domicile dans tout le Grand Ouest, 7j/7</h2>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          <strong>ANJOU VITRAGE</strong> travaille exclusivement à domicile ou sur votre lieu de travail : inutile de vous déplacer dans un centre. Nous couvrons l'ensemble du <strong>Grand Ouest</strong> (Maine-et-Loire, Loire-Atlantique, Sarthe, Mayenne, Vendée, Bretagne et secteurs voisins selon disponibilités) <strong>7 jours sur 7</strong>.
-        </p>
-      </div>
-      <div class="lg:col-span-5 bg-slate-800/90 border border-slate-700 rounded-2xl p-5 space-y-2 text-sm">
-        <p class="font-bold text-white">Coordonnées & Disponibilités</p>
-        <p class="text-slate-300">📱 Téléphone : <a href="tel:0744229659" class="text-emerald-400 font-extrabold underline">07 44 22 96 59</a></p>
-        <p class="text-slate-300">✉️ E-mail : <a href="mailto:anjouvitragegestion@gmail.com" class="text-blue-300 underline">anjouvitragegestion@gmail.com</a></p>
-        <p class="text-slate-300">🚐 Mode : <strong>100 % à domicile / lieu de travail</strong> (pas de local)</p>
-        <p class="text-slate-300">🗓️ Ouvert : <strong>7j/7</strong></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FORMULAIRE DE DEMANDE DE RDV / DEVIS -->
-  <section id="devis" class="py-12 pb-20 px-4 max-w-3xl mx-auto">
-    <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-9 space-y-5">
+  <!-- ONGLET / SECTION PRENDRE RENDEZ-VOUS (PROSPECT -> LOGICIEL EN "À COMMANDER") -->
+  <section id="prendre-rdv" class="bg-white border-y border-slate-200 py-16 px-4">
+    <div class="max-w-3xl mx-auto bg-slate-50 rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-9 space-y-5">
       <div class="space-y-1">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Réponse rapide 7j/7</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Demander un rendez-vous à domicile</h2>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Prendre rendez-vous</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Fiche prospect & demande de RDV (7j/7)</h2>
         <p class="text-sm text-slate-600">
-          Remplissez ce formulaire pour préparer votre demande ou appelez directement le <a href="tel:0744229659" class="font-bold text-emerald-700 underline">07 44 22 96 59</a>.
+          Remplissez vos informations : votre demande est enregistrée directement dans notre logiciel en statut <strong>À commander</strong>.
         </p>
       </div>
 
-      <form id="rdv-web-form" onsubmit="sendRdvRequest(event)" class="space-y-4">
+      <form id="prospect-form" onsubmit="submitProspect(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom & Prénom du client *</label>
+          <input type="text" id="p-nom" required placeholder="Ex: Julien Moreau" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom & Prénom *</label>
-            <input type="text" id="w-nom" required placeholder="Ex: Camille Martin" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone *</label>
-            <input type="tel" id="w-tel" required placeholder="06 00 00 00 00" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="tel" id="p-tel" required placeholder="06 12 34 56 78" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Adresse e-mail *</label>
+            <input type="email" id="p-email" required placeholder="client@exemple.fr" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Véhicule & Immatriculation</label>
-            <input type="text" id="w-vehicule" placeholder="Ex: Peugeot 208 — AB-123-CD" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Véhicule & Immatriculation *</label>
+            <input type="text" id="p-vehicule" required placeholder="Ex: Renault Clio — AB-123-CD" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Assurance</label>
-            <input type="text" id="w-assurance" placeholder="Ex: Macif, AXA, MAIF, Matmut..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="text" id="p-assurance" placeholder="Ex: Macif, AXA, MAIF, Matmut..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Adresse d'intervention à domicile / travail (Grand Ouest) *</label>
-          <input type="text" id="w-adresse" required placeholder="Rue, code postal, ville" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Adresse d'intervention à domicile (Grand Ouest) *</label>
+          <input type="text" id="p-adresse" required placeholder="Rue, code postal, ville" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Disponibilités (7j/7) ou précisions</label>
-          <textarea id="w-message" rows="3" placeholder="Ex: Disponible ce week-end, impact ou fissure pare-brise..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Disponibilités (7j/7) / Chèque cadeau souhaité / Notes</label>
+          <textarea id="p-notes" rows="3" placeholder="Ex: Dispo samedi matin, pare-brise fissuré..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
         </div>
 
-        <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-2xl shadow-md text-sm sm:text-base transition">
-          Envoyer ma demande de RDV
+        <button type="submit" id="p-submit-btn" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-2xl shadow-md text-sm sm:text-base transition">
+          Valider ma demande de RDV
         </button>
 
-        <p id="w-status" class="hidden text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3"></p>
+        <p id="p-status" class="hidden text-sm font-semibold rounded-xl p-3.5 border"></p>
       </form>
     </div>
   </section>
 
+  <!-- ONGLET / SECTION FAQ -->
+  <section id="faq" class="py-16 px-4 max-w-4xl mx-auto space-y-6">
+    <div class="space-y-1">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">FAQ</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Questions fréquentes</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div id="faq-comment-est-ce-possible" class="bg-white rounded-2xl p-6 border-2 border-amber-300 shadow-xs space-y-2 scroll-mt-28">
+        <h3 class="text-lg font-extrabold text-slate-950">Comment est-ce possible ?</h3>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Parce qu'<strong>ANJOU VITRAGE</strong> n'a pas de local fixe à entretenir et ne verse pas de cadeaux aux assurances pour obtenir des rendez-vous : nous choisissons de reverser directement <strong>100 € à 300 €</strong> aux clients (sous forme de <strong>chèque cadeau au choix du client</strong>, car donner de l'argent directement n'est pas autorisé / hors cadre), tout en gardant <strong>zéro surfacturation</strong> et une <strong>gestion complète avec toutes les assurances</strong>.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-2">
+        <h3 class="text-base font-extrabold text-slate-900">Intervenez-vous vraiment 7j/7 à domicile dans tout le Grand Ouest ?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Oui, nous intervenons <strong>7 jours sur 7</strong> directement à votre domicile ou sur votre lieu de travail dans tout le <strong>Grand Ouest</strong>.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-2">
+        <h3 class="text-base font-extrabold text-slate-900">Y a-t-il un risque de reste à charge à cause d'une surfacturation ?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          <strong>Non, nous ne surfacturons pas.</strong> Il n'y a donc pas de risque de reste à charge lié à une surfacturation, et nous gérons le dossier avec <strong>toutes les assurances</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONGLET / SECTION NOUS CONTACTER -->
+  <section id="nous-contacter" class="bg-slate-900 text-white py-16 px-4">
+    <div class="max-w-5xl mx-auto space-y-8">
+      <div class="space-y-1">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Nous contacter</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Joindre ANJOU VITRAGE (7j/7)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+        <a href="tel:0744229659" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+          <p class="text-xs font-bold uppercase text-emerald-400">Téléphone</p>
+          <p class="text-lg font-extrabold text-white mt-1">07 44 22 96 59</p>
+        </a>
+
+        <a href="mailto:anjouvitragegestion@gmail.com" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+          <p class="text-xs font-bold uppercase text-blue-400">Adresse e-mail</p>
+          <p class="text-base font-bold text-white mt-1 break-all">anjouvitragegestion@gmail.com</p>
+        </a>
+
+        <!-- REMPLACE # PAR TON LIEN WHATSAPP (ex: https://wa.me/33744229659) -->
+        <a id="contact-whatsapp" href="#" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+          <p class="text-xs font-bold uppercase text-emerald-300">WhatsApp</p>
+          <p class="text-sm font-semibold text-slate-300 mt-1">À renseigner (07 44 22 96 59)</p>
+        </a>
+
+        <!-- REMPLACE # PAR TON LIEN FACEBOOK -->
+        <a id="contact-facebook" href="#" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+          <p class="text-xs font-bold uppercase text-blue-300">Facebook</p>
+          <p class="text-sm font-semibold text-slate-300 mt-1">À renseigner</p>
+        </a>
+
+        <!-- REMPLACE # PAR TON LIEN INSTAGRAM -->
+        <a id="contact-instagram" href="#" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+          <p class="text-xs font-bold uppercase text-pink-300">Instagram</p>
+          <p class="text-sm font-semibold text-slate-300 mt-1">À renseigner</p>
+        </a>
+
+        <!-- REMPLACE # PAR TON LIEN SNAPCHAT -->
+        <a id="contact-snapchat" href="#" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+          <p class="text-xs font-bold uppercase text-amber-300">Snapchat</p>
+          <p class="text-sm font-semibold text-slate-300 mt-1">À renseigner</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- PIED DE PAGE -->
-  <footer class="bg-slate-950 text-slate-400 py-10 px-4 border-t border-slate-800 text-xs">
+  <footer class="bg-slate-950 text-slate-400 py-8 px-4 border-t border-slate-800 text-xs">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <img src="anjouvitrage.png" alt="ANJOU VITRAGE" class="h-9 w-auto object-contain bg-white p-1 rounded-lg" />
-        <div>
-          <p class="font-bold text-white text-sm">ANJOU VITRAGE</p>
-          <p>Remplacement pare-brise 100 % à domicile • 7j/7 • Grand Ouest</p>
-        </div>
+        <img src="anjouvitrage.png" alt="ANJOU VITRAGE" class="h-8 w-auto object-contain bg-white p-1 rounded-lg" />
+        <span class="font-bold text-white">ANJOU VITRAGE</span>
       </div>
-      <div class="space-y-1 sm:text-right">
-        <p>Tél : <a href="tel:0744229659" class="text-emerald-400 font-bold">07 44 22 96 59</a> • E-mail : <a href="mailto:anjouvitragegestion@gmail.com" class="text-slate-200 underline">anjouvitragegestion@gmail.com</a></p>
-        <p>Gestion complète avec toutes les assurances • Zéro surfacturation • De 100 € à 300 € offerts</p>
-      </div>
+      <p>07 44 22 96 59 • anjouvitragegestion@gmail.com</p>
     </div>
   </footer>
 
   <script>
-    function sendRdvRequest(e) {
+    const SUPABASE_URL = "https://srrrvxcxxzgctmnyuhua.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNycnJ2eGN4eHpnY3Rtbnl1aHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5MzYzNjIsImV4cCI6MjA4OTUxMjM2Mn0.d0LzzdQRVwFz25i3nJ121763kMycn2aGN4npeY3RbnI";
+    const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    async function submitProspect(e) {
       e.preventDefault();
-      const nom = document.getElementById('w-nom').value.trim();
-      const tel = document.getElementById('w-tel').value.trim();
-      const vehicule = document.getElementById('w-vehicule').value.trim();
-      const assurance = document.getElementById('w-assurance').value.trim();
-      const adresse = document.getElementById('w-adresse').value.trim();
-      const message = document.getElementById('w-message').value.trim();
+      const btn = document.getElementById('p-submit-btn');
+      const statusEl = document.getElementById('p-status');
 
-      const subject = encodeURIComponent(`Demande RDV pare-brise à domicile — ${nom}`);
-      const body = encodeURIComponent(
-        `Bonjour ANJOU VITRAGE,\n\n` +
-        `Nom : ${nom}\n` +
-        `Téléphone : ${tel}\n` +
-        `Véhicule / Plaque : ${vehicule || 'Non précisé'}\n` +
-        `Assurance : ${assurance || 'Non précisée'}\n` +
-        `Adresse (Grand Ouest) : ${adresse}\n` +
-        `Message / Disponibilités : ${message || 'Aucun'}\n`
-      );
+      const nom = document.getElementById('p-nom').value.trim();
+      const tel = document.getElementById('p-tel').value.trim();
+      const email = document.getElementById('p-email').value.trim();
+      const vehicule = document.getElementById('p-vehicule').value.trim();
+      const assurance = document.getElementById('p-assurance').value.trim();
+      const adresse = document.getElementById('p-adresse').value.trim();
+      const notes = document.getElementById('p-notes').value.trim();
 
-      const statusEl = document.getElementById('w-status');
-      statusEl.textContent = "Votre messagerie va s'ouvrir avec la demande prête à être envoyée à anjouvitragegestion@gmail.com. Vous pouvez aussi appeler directement le 07 44 22 96 59.";
-      statusEl.classList.remove('hidden');
+      btn.disabled = true;
+      btn.textContent = "Enregistrement en cours...";
+      statusEl.className = "hidden text-sm font-semibold rounded-xl p-3.5 border";
 
-      window.location.href = `mailto:anjouvitragegestion@gmail.com?subject=${subject}&body=${body}`;
-    }
-  </script>
-</body>
-</html>
+      const resumeNotes = [
+        notes,
+        email ? `E
