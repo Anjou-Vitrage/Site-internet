@@ -273,16 +273,107 @@
     </div>
   </section>
 
-  <!-- PIED DE PAGE -->
-  <footer class="bg-slate-950 text-slate-400 py-8 px-4 border-t border-slate-800 text-xs">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <img src="anjouvitrage.png" alt="ANJOU VITRAGE" class="h-8 w-auto object-contain bg-white p-1 rounded-lg" />
-        <span class="font-bold text-white">ANJOU VITRAGE</span>
+<!-- FOOTER PROFESSIONNEL & LÉGAL ANJOU VITRAGE -->
+<footer class="bg-slate-900 text-slate-300 pt-12 pb-28 px-4 border-t border-slate-800">
+  <div class="max-w-6xl mx-auto space-y-8">
+    
+    <!-- Haut du footer : Identité + Avis Google -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-slate-800 pb-8">
+      <div>
+        <h3 class="text-white font-extrabold text-lg tracking-wide">ANJOU VITRAGE</h3>
+        <p class="text-sm text-slate-400 mt-1">Intervention mobile 7j/7 à domicile dans tout le Grand Ouest • Toutes assurances • Zéro surfacturation.</p>
+        <p class="text-xs text-emerald-400 font-semibold mt-1">🎁 100 € à 300 € en chèque cadeau au choix du client</p>
       </div>
-      <p>07 44 22 96 59 • anjouvitragegestion@gmail.com</p>
+
+      <!-- Encart Avis Clients -->
+      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl px-4 py-3 flex items-center gap-3 shrink-0">
+        <div class="text-amber-400 text-lg leading-none">★★★★★</div>
+        <div class="text-xs">
+          <p class="text-white font-bold">Avis Clients Vérifiés</p>
+          <p class="text-slate-400">Intervention rapide & soignée</p>
+        </div>
+      </div>
     </div>
-  </footer>
+
+    <!-- Liens légaux obligatoires -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+      <ul class="space-y-3 font-medium">
+        <li><button type="button" onclick="document.getElementById('modal-mentions').classList.remove('hidden')" class="hover:text-white transition">Mentions légales</button></li>
+        <li><button type="button" onclick="document.getElementById('modal-confidentialite').classList.remove('hidden')" class="hover:text-white transition">Politique de confidentialité (RGPD)</button></li>
+        <li><button type="button" onclick="document.getElementById('modal-cookies').classList.remove('hidden')" class="hover:text-white transition">Gérer mes cookies</button></li>
+      </ul>
+
+      <div class="space-y-3">
+        <p class="text-white font-bold">Contact direct 7j/7 :</p>
+        <p class="text-sm">📞 <a href="tel:0744229659" class="text-emerald-400 font-bold hover:underline">07 44 22 96 59</a></p>
+        <p class="text-sm">✉️ <a href="mailto:anjouvitragegestion@gmail.com" class="hover:underline">anjouvitragegestion@gmail.com</a></p>
+        <p class="text-xs text-slate-400">📍 Siège : 2 Rue de la Martinellerie, 49800 Trélazé (Déplacement Grand Ouest)</p>
+      </div>
+    </div>
+
+    <!-- Réseaux sociaux + Copyright -->
+    <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-4">
+        <span class="text-white font-bold">Suivez-nous :</span>
+        <a href="https://wa.me/33744229659" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-emerald-600 text-white rounded-lg font-semibold transition">WhatsApp</a>
+        <a href="#" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-semibold transition">Instagram</a>
+        <a href="#" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-semibold transition">TikTok</a>
+        <a href="#" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-semibold transition">Facebook</a>
+      </div>
+      <p>© 2026 ANJOU VITRAGE — SIRET 945 060 788 00011 — Tous droits réservés</p>
+    </div>
+  </div>
+</footer>
+
+<!-- BOUTON FLOTTANT PERMANENT EN BAS D'ÉCRAN (MOBILE & DESKTOP) -->
+<div class="fixed bottom-0 inset-x-0 z-40 p-3 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent pointer-events-none">
+  <div class="max-w-md mx-auto flex gap-2 pointer-events-auto">
+    <a href="#rdv" class="flex-1 py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm rounded-full shadow-xl text-center transition">
+      📅 Prendre rendez-vous
+    </a>
+    <a href="tel:0744229659" class="py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-full shadow-xl border border-slate-700 text-center">
+      📞 Appeler
+    </a>
+  </div>
+</div>
+
+<!-- MODALE MENTIONS LÉGALES -->
+<div id="modal-mentions" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+  <div class="bg-white text-slate-900 max-w-lg w-full rounded-2xl p-6 space-y-3 max-h-[85vh] overflow-y-auto text-xs leading-relaxed">
+    <div class="flex justify-between items-center border-b pb-2">
+      <h4 class="font-extrabold text-base">Mentions Légales</h4>
+      <button onclick="document.getElementById('modal-mentions').classList.add('hidden')" class="text-xl font-bold">&times;</button>
+    </div>
+    <p><strong>Éditeur du site :</strong> ANJOU VITRAGE — 2 Rue de la Martinellerie, 49800 Trélazé.</p>
+    <p><strong>SIRET :</strong> 945 060 788 00011 • <strong>Code APE :</strong> 4520A • <strong>TVA :</strong> FR28945060788</p>
+    <p><strong>Contact :</strong> 07 44 22 96 59 • anjouvitragegestion@gmail.com</p>
+    <p><strong>Hébergement :</strong> Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
+  </div>
+</div>
+
+<!-- MODALE POLITIQUE DE CONFIDENTIALITÉ (RGPD) -->
+<div id="modal-confidentialite" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+  <div class="bg-white text-slate-900 max-w-lg w-full rounded-2xl p-6 space-y-3 max-h-[85vh] overflow-y-auto text-xs leading-relaxed">
+    <div class="flex justify-between items-center border-b pb-2">
+      <h4 class="font-extrabold text-base">Politique de Confidentialité (RGPD)</h4>
+      <button onclick="document.getElementById('modal-confidentialite').classList.add('hidden')" class="text-xl font-bold">&times;</button>
+    </div>
+    <p>Les informations recueillies via nos formulaires (nom, téléphone, e-mail, immatriculation, photos du véhicule et carte grise) sont enregistrées uniquement par <strong>ANJOU VITRAGE</strong> pour la gestion de votre dossier bris de glace, la planification de l'intervention à domicile et la prise en charge auprès de votre assurance.</p>
+    <p>Vos données ne sont jamais revendues. Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos données à : <strong>anjouvitragegestion@gmail.com</strong>.</p>
+  </div>
+</div>
+
+<!-- MODALE COOKIES -->
+<div id="modal-cookies" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+  <div class="bg-white text-slate-900 max-w-md w-full rounded-2xl p-6 space-y-4 text-xs">
+    <div class="flex justify-between items-center border-b pb-2">
+      <h4 class="font-extrabold text-base">Gestion des cookies</h4>
+      <button onclick="document.getElementById('modal-cookies').classList.add('hidden')" class="text-xl font-bold">&times;</button>
+    </div>
+    <p>Ce site utilise uniquement des cookies techniques nécessaires au bon fonctionnement de la prise de rendez-vous.</p>
+    <button onclick="document.getElementById('modal-cookies').classList.add('hidden')" class="w-full py-2.5 bg-slate-900 text-white font-bold rounded-xl">Accepter et fermer</button>
+  </div>
+</div>
 
   <script>
     const SUPABASE_URL = "https://srrrvxcxxzgctmnyuhua.supabase.co";
