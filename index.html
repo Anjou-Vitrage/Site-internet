@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>ANJOU VITRAGE</title>
-  <meta name="description" content="ANJOU VITRAGE — Remplacement de pare-brise 7j/7 à domicile dans le Grand Ouest. De 100 € à 300 € offerts en chèque cadeau, zéro surfacturation, toutes assurances." />
+  <title>ANJOU VITRAGE — Remplacement de pare-brise 7j/7 à domicile</title>
+  <meta name="description" content="ANJOU VITRAGE — Remplacement de pare-brise 7j/7 à domicile dans le Grand Ouest. Franchise offerte, aucune avance de frais, 100 € à 300 € offerts en chèque cadeau au choix, toutes assurances." />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -16,38 +16,59 @@
 
   <!-- EN-TÊTE -->
   <header class="bg-slate-950 text-white sticky top-0 z-40 border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="#accueil" class="flex items-center gap-3 shrink-0">
-       
-          <img src="anjouvitragefondbleu.png" class="h-9 w-auto object-contain" />
-        </div>
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Logo -->
+      <a href="#accueil" class="flex items-center shrink-0">
+        <img src="anjouvitragefondbleu.png" alt="ANJOU VITRAGE" class="h-9 sm:h-11 w-auto object-contain" />
       </a>
 
-      <nav class="hidden lg:flex items-center gap-5 text-xs sm:text-sm font-semibold text-slate-300">
+      <!-- Navigation Desktop -->
+      <nav class="hidden xl:flex items-center gap-5 text-sm font-semibold text-slate-300">
         <a href="#accueil" class="hover:text-white transition">Accueil</a>
+        <a href="#deroulement" class="hover:text-white transition">Déroulement</a>
+        <a href="#loi-hamon" class="hover:text-white transition">Loi Hamon</a>
         <a href="#offre-cheque-cadeau" class="hover:text-white transition">Offre 100€–300€</a>
-        <a href="#prendre-rdv" class="hover:text-white transition">Prendre RDV</a>
+        <a href="#prendre-rdv" class="hover:text-white transition">Mon offre / RDV</a>
         <a href="#faq" class="hover:text-white transition">FAQ</a>
-        <a href="#nous-contacter" class="hover:text-white transition">Nous contacter</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="tel:0744229659" class="px-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl transition">
-          📞 07 44 22 96 59
+      <!-- Réseaux sociaux + Téléphone + Bouton RDV (alignés sur une ligne) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/anjouvitrage" target="_blank" rel="noopener" aria-label="Instagram Anjou Vitrage" title="Instagram @anjouvitrage" class="p-2 rounded-xl bg-slate-900 hover:bg-pink-600/20 border border-slate-800 hover:border-pink-500/50 text-pink-400 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </a>
-        <a href="#prendre-rdv" class="px-3 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl transition">
+
+        <!-- Snapchat -->
+        <a href="https://www.snapchat.com/add/anjouvitrage" target="_blank" rel="noopener" aria-label="Snapchat Anjou Vitrage" title="Snapchat @anjouvitrage" class="p-2 rounded-xl bg-slate-900 hover:bg-amber-400/20 border border-slate-800 hover:border-amber-400/50 text-amber-300 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.206 2c2.81 0 4.88 1.988 5.043 4.81.04.68-.052 1.448-.126 2.063l-.022.185c-.022.185.084.33.247.376.224.063.48.104.725.104.47 0 .887-.145 1.198-.282.163-.072.337-.11.508-.11.464 0 .893.29 1.023.726.135.452-.096.953-.56 1.216-.443.252-1.015.448-1.474.605-.214.073-.4.136-.534.193-.226.096-.33.274-.273.502.186.743.82 2.404 2.66 3.314.37.183.575.563.505.966-.076.437-.48.778-.987.878-.68.133-1.425.258-2.067.445-.236.069-.34.234-.39.506-.092.5-.225.995-.596 1.242-.24.16-.535.225-.863.225-.448 0-.96-.112-1.545-.24-.568-.124-1.212-.264-1.91-.264-.733 0-1.394.15-1.98.282-.577.13-1.08.244-1.525.244-.363 0-.672-.078-.925-.252-.348-.24-.477-.718-.567-1.214-.05-.273-.154-.438-.39-.507-.642-.187-1.387-.312-2.067-.445-.507-.1-.91-.44-.987-.878-.07-.403.135-.783.505-.966 1.84-.91 2.474-2.571 2.66-3.314.057-.228-.047-.406-.273-.502-.134-.057-.32-.12-.534-.193-.46-.157-1.031-.353-1.474-.605-.464-.263-.695-.764-.56-1.216.13-.436.56-.726 1.023-.726.171 0 .345.038.508.11.31.137.728.282 1.198.282.245 0 .5-.041.725-.104.163-.046.269-.19.247-.376l-.022-.185c-.074-.615-.166-1.383-.126-2.063.163-2.822 2.233-4.81 5.043-4.81z"/></svg>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/anjouvitrage" target="_blank" rel="noopener" aria-label="Facebook Anjou Vitrage" title="Facebook @anjouvitrage" class="p-2 rounded-xl bg-slate-900 hover:bg-blue-500/20 border border-slate-800 hover:border-blue-400/50 text-blue-400 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+        </a>
+
+        <!-- Téléphone -->
+        <a href="tel:0744229659" class="px-2.5 sm:px-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl transition whitespace-nowrap">
+          📞 <span class="hidden sm:inline">07 44 22 96 59</span><span class="sm:hidden">Appeler</span>
+        </a>
+
+        <!-- Bouton Prendre RDV -->
+        <a href="#prendre-rdv" class="px-2.5 sm:px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl transition whitespace-nowrap">
           Prendre RDV
         </a>
       </div>
     </div>
 
     <!-- Barre d'onglets rapide sur mobile / tablette -->
-    <div class="lg:hidden border-t border-slate-800/90 bg-slate-900/95 px-3 py-2 flex items-center gap-2 overflow-x-auto text-xs font-bold">
+    <div class="xl:hidden border-t border-slate-800/90 bg-slate-900/95 px-3 py-2 flex items-center gap-2 overflow-x-auto text-xs font-bold">
       <a href="#accueil" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white whitespace-nowrap">Accueil</a>
+      <a href="#deroulement" class="px-3 py-1.5 rounded-lg bg-slate-800 text-blue-300 whitespace-nowrap">Déroulement (5 étapes)</a>
+      <a href="#loi-hamon" class="px-3 py-1.5 rounded-lg bg-slate-800 text-amber-300 whitespace-nowrap">Loi Hamon</a>
       <a href="#offre-cheque-cadeau" class="px-3 py-1.5 rounded-lg bg-slate-800 text-emerald-300 whitespace-nowrap">Offre 100€–300€</a>
-      <a href="#prendre-rdv" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white whitespace-nowrap">Prendre RDV</a>
+      <a href="#prendre-rdv" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white whitespace-nowrap">Mon offre / RDV</a>
       <a href="#faq" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 whitespace-nowrap">FAQ</a>
-      <a href="#nous-contacter" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 whitespace-nowrap">Nous contacter</a>
     </div>
   </header>
 
@@ -56,60 +77,173 @@
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex flex-wrap items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 px-3.5 py-1.5 rounded-full text-xs font-bold">
-          <span>✓ Remplacement 7j/7 à domicile</span>
+          <span>✓ Franchise offerte</span>
           <span>•</span>
-          <span>✓ Grand Ouest</span>
+          <span>✓ Aucune avance de frais</span>
           <span>•</span>
-          <span>✓ Zéro surfacturation</span>
+          <span>✓ 7j/7 à domicile (Grand Ouest)</span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
-          De <span class="text-emerald-400">100 € à 300 € offerts</span> pour votre remplacement de pare-brise.
+          Franchise offerte + <span class="text-emerald-400">100 € à 300 € offerts</span> pour votre remplacement de pare-brise.
         </h1>
 
         <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          Le principe est simple : nous intervenons <strong>7j/7 à domicile</strong> dans tout le <strong>Grand Ouest</strong>, avec <strong>gestion complète auprès de toutes les assurances</strong>. Nous ne surfacturons pas (aucun risque de reste à charge lié à une surfacturation) et nous préférons reverser l'avantage directement aux clients plutôt que de faire des cadeaux aux assurances pour obtenir des rendez-vous.
+          Nous intervenons <strong>7j/7 à domicile ou sur votre lieu de travail</strong> dans tout le <strong>Grand Ouest</strong>, avec <strong>gestion complète auprès de toutes les assurances</strong>. Vous n'avez <strong>aucune avance de frais</strong>, votre <strong>franchise est offerte</strong> et nous ne pratiquons <strong>zéro surfacturation</strong>.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a href="#prendre-rdv" class="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-2xl shadow-lg text-sm sm:text-base transition">
-            Prendre rendez-vous
+            Connaître mon offre / Prendre RDV
           </a>
-          <a href="#faq-comment-est-ce-possible" class="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-2xl shadow-lg text-sm sm:text-base transition">
-            Comment est-ce possible ?
+          <a href="#deroulement" class="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-2xl shadow-lg text-sm sm:text-base transition">
+            Voir le déroulement
           </a>
         </div>
       </div>
 
       <div class="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4">
         <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
-          Le principe ANJOU VITRAGE
+          Les engagements ANJOU VITRAGE
         </span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950">
           Donner aux clients plutôt qu'aux assurances
         </h2>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Plutôt que d'arroser les compagnies d'assurance pour qu'elles nous envoient des rendez-vous, <strong>ANJOU VITRAGE</strong> offre <strong>de 100 € à 300 €</strong> (en chèque cadeau au choix du client) pour chaque remplacement de pare-brise.
+          Plutôt que d'arroser les compagnies d'assurance pour obtenir des rendez-vous, <strong>ANJOU VITRAGE</strong> vous offre votre <strong>franchise</strong> ainsi que <strong>100 € à 300 €</strong> en chèque cadeau au choix du client.
         </p>
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5 text-sm">
-          <p class="font-bold text-slate-900">✓ Zéro surfacturation</p>
-          <p class="text-slate-600 text-xs sm:text-sm">Pas de facture gonflée, donc pas de risque de reste à charge dû à une surfacturation.</p>
-          <p class="font-bold text-slate-900 pt-1">✓ Toutes assurances • 7j/7 • Grand Ouest</p>
-          <p class="text-slate-600 text-xs sm:text-sm">Intervention 100 % à domicile ou sur votre lieu de travail dans tout le Grand Ouest.</p>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-sm">
+          <p class="font-bold text-slate-900">✓ Franchise offerte & 0 € d'avance de frais</p>
+          <p class="text-slate-600 text-xs sm:text-sm">Vous n'avez rien à avancer : votre assurance règle directement l'intervention.</p>
+          <p class="font-bold text-slate-900 pt-1">✓ Zéro surfacturation • Toutes assurances</p>
+          <p class="text-slate-600 text-xs sm:text-sm">Tarifs conformes sans facture gonflée, intervention 7j/7 partout dans le Grand Ouest.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ONGLET / SECTION OFFRE 100 € À 300 € -->
-  <section id="offre-cheque-cadeau" class="py-16 px-4 max-w-6xl mx-auto space-y-8">
+  <!-- NOUVEL ONGLET : DÉROULEMENT D'UNE INTERVENTION (5 ÉTAPES) -->
+  <section id="deroulement" class="py-16 px-4 max-w-6xl mx-auto space-y-8 scroll-mt-20">
     <div class="max-w-3xl space-y-2">
-      <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Offre 100 € à 300 €</span>
+      <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Simple, rapide et transparent</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
+        Le déroulement d'une intervention avec nous
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        De votre premier message jusqu'à la remise de votre chèque cadeau, tout est pris en charge en <strong>5 étapes simples</strong>, sans avance de frais.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <!-- Étape 1 -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div class="space-y-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white font-black text-sm">1</span>
+          <h3 class="font-extrabold text-base text-slate-900">Prise de contact</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Vous remplissez le formulaire en ligne ou nous appelez au <strong>07 44 22 96 59</strong>. Nous évaluons immédiatement votre offre et fixons le créneau 7j/7.
+          </p>
+        </div>
+        <span class="text-[11px] font-bold text-blue-600">Réponse rapide 7j/7</span>
+      </div>
+
+      <!-- Étape 2 -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div class="space-y-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white font-black text-sm">2</span>
+          <h3 class="font-extrabold text-base text-slate-900">Validation auprès de l'assurance</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Nous nous occupons de toutes les démarches administratives auprès de votre compagnie d'assurance, quelle qu'elle soit.
+          </p>
+        </div>
+        <span class="text-[11px] font-bold text-blue-600">Toutes assurances</span>
+      </div>
+
+      <!-- Étape 3 -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div class="space-y-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white font-black text-sm">3</span>
+          <h3 class="font-extrabold text-base text-slate-900">Remplacement à domicile</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Notre technicien se déplace chez vous ou sur votre lieu de travail dans tout le Grand Ouest pour remplacer votre pare-brise.
+          </p>
+        </div>
+        <span class="text-[11px] font-bold text-blue-600">Franchise offerte</span>
+      </div>
+
+      <!-- Étape 4 -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
+        <div class="space-y-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white font-black text-sm">4</span>
+          <h3 class="font-extrabold text-base text-slate-900">Paiement par l'assurance</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Votre assurance règle directement l'intervention. Vous bénéficiez d'<strong>aucune avance de frais</strong> et d'une facture sans surfacturation.
+          </p>
+        </div>
+        <span class="text-[11px] font-bold text-emerald-600">0 € d'avance de frais</span>
+      </div>
+
+      <!-- Étape 5 -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 border border-slate-800 shadow-md flex flex-col justify-between space-y-3">
+        <div class="space-y-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-400 text-slate-950 font-black text-sm">5</span>
+          <h3 class="font-extrabold text-base text-white">Chèque cadeau offert</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Vous recevez votre <strong>chèque cadeau de 100 € à 300 € au choix</strong> (enseignes, courses, shopping, loisirs...).
+          </p>
+        </div>
+        <span class="text-[11px] font-bold text-emerald-400">🎁 100 € à 300 € au choix</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOUVELLE SECTION : EXPLICATION SUR LA LOI HAMON -->
+  <section id="loi-hamon" class="bg-slate-900 text-white py-16 px-4 scroll-mt-20">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-400/30 px-3 py-1 rounded-full">
+          Vos droits • Loi Hamon
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          Vous êtes 100 % libre de choisir votre réparateur
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Grâce à la <strong>Loi Hamon</strong> (article L.211-5-1 du Code des assurances), tout assuré dispose du <strong>libre choix du réparateur</strong> en cas de sinistre bris de glace.
+        </p>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Même si votre compagnie d'assurance vous recommande un centre agréé ou partenaire, <strong>vous avez le droit de faire appel à ANJOU VITRAGE</strong> sans perdre vos garanties et tout en profitant de la <strong>franchise offerte</strong>, de <strong>zéro avance de frais</strong> et de notre <strong>chèque cadeau de 100 € à 300 €</strong>.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 bg-slate-800/90 border border-slate-700 rounded-3xl p-6 space-y-4">
+        <h3 class="text-lg font-extrabold text-white">Ce que la Loi Hamon vous garantit :</h3>
+        <ul class="space-y-3 text-sm text-slate-200">
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-black">✓</span>
+            <span><strong>Liberté totale :</strong> votre assureur ne peut pas vous imposer un garage partenaire.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-black">✓</span>
+            <span><strong>Aucune pénalité :</strong> vos garanties constructeur et assurance restent intégralement préservées.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-400 font-black">✓</span>
+            <span><strong>Zéro avance de frais :</strong> nous gérons directement l'administratif avec votre assureur.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONGLET / SECTION OFFRE 100 € À 300 € -->
+  <section id="offre-cheque-cadeau" class="py-16 px-4 max-w-6xl mx-auto space-y-8 scroll-mt-20">
+    <div class="max-w-3xl space-y-2">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600">Offre 100 € à 300 € + Franchise offerte</span>
       <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">
         100 € à 300 € en chèque cadeau au choix du client
       </h2>
       <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-        Pour tout remplacement de pare-brise réalisé par <strong>ANJOU VITRAGE</strong>, vous profitez d'un avantage de <strong>100 € à 300 €</strong> remis sous forme de <strong>chèque cadeau au choix du client</strong>.
+        Pour tout remplacement de pare-brise réalisé par <strong>ANJOU VITRAGE</strong>, nous vous offrons votre <strong>franchise</strong>, vous ne faites <strong>aucune avance de frais</strong>, et vous profitez d'un avantage de <strong>100 € à 300 €</strong> remis sous forme de <strong>chèque cadeau au choix du client</strong>.
       </p>
     </div>
 
@@ -117,7 +251,7 @@
       <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-2.5">
         <h3 class="font-extrabold text-lg text-slate-900">Pourquoi un chèque cadeau et pas de l'argent ?</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Donner de l'argent directement (espèces, virement ou chèque en banque) n'est pas autorisé / hors cadre dans ce type d'opération. C'est pour cela que l'offre est proposée sous forme de <strong>chèque cadeau au choix du client</strong>.
+          Donner de l'argent directement (espèces, virement ou chèque en banque) n'est pas autorisé dans ce type d'opération. C'est pour cela que l'offre est proposée sous forme de <strong>chèque cadeau au choix du client</strong>.
         </p>
       </div>
 
@@ -129,22 +263,22 @@
       </div>
 
       <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-2.5">
-        <h3 class="font-extrabold text-lg text-slate-900">Zéro surfacturation & toutes assurances</h3>
+        <h3 class="font-extrabold text-lg text-slate-900">Franchise offerte & zéro avance de frais</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Nous ne surfacturons pas : vous n'avez pas de risque de reste à charge lié à une surfacturation, et nous gérons votre dossier avec <strong>toutes les assurances</strong>, <strong>7j/7 à domicile</strong> dans le <strong>Grand Ouest</strong>.
+          Nous ne surfacturons pas, nous offrons votre <strong>franchise</strong> et vous n'avez <strong>aucune avance de frais</strong> à sortir : nous gérons tout avec <strong>toutes les assurances</strong>, <strong>7j/7 à domicile</strong> dans le <strong>Grand Ouest</strong>.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- ONGLET / SECTION PRENDRE RENDEZ-VOUS (PROSPECT -> LOGICIEL EN "À COMMANDER") -->
-  <section id="prendre-rdv" class="bg-white border-y border-slate-200 py-16 px-4">
+  <!-- FORMULAIRE : CONNAÎTRE MON OFFRE & PRENDRE RDV -->
+  <section id="prendre-rdv" class="bg-white border-y border-slate-200 py-16 px-4 scroll-mt-20">
     <div class="max-w-3xl mx-auto bg-slate-50 rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-9 space-y-5">
       <div class="space-y-1">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Prendre rendez-vous</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Fiche prospect & demande de RDV (7j/7)</h2>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Estimation immédiate & Intervention 7j/7</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Connaître mon offre & Prendre RDV</h2>
         <p class="text-sm text-slate-600">
-          Remplissez vos informations : votre demande est enregistrée directement dans notre logiciel en statut <strong>À commander</strong>.
+          Renseignez vos informations ci-dessous pour découvrir le montant exact de votre <strong>chèque cadeau (100 € à 300 €)</strong> ou planifier directement votre remplacement à domicile <strong>7j/7</strong> (<strong>franchise offerte</strong> et <strong>sans avance de frais</strong>).
         </p>
       </div>
 
@@ -176,18 +310,45 @@
           </div>
         </div>
 
+        <!-- BLOC FRANCHISE -->
+        <div class="bg-white border border-slate-300 rounded-2xl p-4 space-y-3">
+          <label class="block text-xs font-bold uppercase text-slate-700">Votre franchise bris de glace (offerte par ANJOU VITRAGE) *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="franchise_type" value="montant" checked onchange="toggleFranchiseMontant()" class="accent-blue-600" />
+              <span>J'ai une franchise</span>
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="franchise_type" value="aucune" onchange="toggleFranchiseMontant()" class="accent-blue-600" />
+              <span>Je n'ai pas de franchise</span>
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="franchise_type" value="inconnu" onchange="toggleFranchiseMontant()" class="accent-blue-600" />
+              <span>Je ne sais pas</span>
+            </label>
+          </div>
+
+          <div id="franchise-montant-wrapper">
+            <label for="p-franchise-montant" class="block text-xs font-semibold text-slate-600 mb-1">Montant de votre franchise (€, au centime près)</label>
+            <div class="relative">
+              <input type="number" id="p-franchise-montant" step="0.01" min="0" placeholder="Ex: 75.50" class="w-full px-4 py-3 pr-10 rounded-xl border border-slate-300 bg-slate-50 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-sm">€</span>
+            </div>
+          </div>
+        </div>
+
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Adresse d'intervention à domicile (Grand Ouest) *</label>
           <input type="text" id="p-adresse" required placeholder="Rue, code postal, ville" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Disponibilités (7j/7) / Chèque cadeau souhaité / Notes</label>
-          <textarea id="p-notes" rows="3" placeholder="Ex: Dispo samedi matin, pare-brise fissuré..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Votre demande (Connaître mon offre ou RDV souhaité 7j/7) / Chèque cadeau choisi</label>
+          <textarea id="p-notes" rows="3" placeholder="Ex: Je souhaite connaître le montant de mon offre / Dispo samedi matin..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500"></textarea>
         </div>
 
         <button type="submit" id="p-submit-btn" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-2xl shadow-md text-sm sm:text-base transition">
-          Valider ma demande de RDV
+          Connaître mon offre & Valider ma demande
         </button>
 
         <p id="p-status" class="hidden text-sm font-semibold rounded-xl p-3.5 border"></p>
@@ -196,7 +357,7 @@
   </section>
 
   <!-- ONGLET / SECTION FAQ -->
-  <section id="faq" class="py-16 px-4 max-w-4xl mx-auto space-y-6">
+  <section id="faq" class="py-16 px-4 max-w-4xl mx-auto space-y-6 scroll-mt-20">
     <div class="space-y-1">
       <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">FAQ</span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Questions fréquentes</h2>
@@ -206,7 +367,21 @@
       <div id="faq-comment-est-ce-possible" class="bg-white rounded-2xl p-6 border-2 border-amber-300 shadow-xs space-y-2 scroll-mt-28">
         <h3 class="text-lg font-extrabold text-slate-950">Comment est-ce possible ?</h3>
         <p class="text-sm text-slate-700 leading-relaxed">
-          Parce qu'<strong>ANJOU VITRAGE</strong> n'a pas de local fixe à entretenir et ne verse pas de cadeaux aux assurances pour obtenir des rendez-vous : nous choisissons de reverser directement <strong>100 € à 300 €</strong> aux clients (sous forme de <strong>chèque cadeau au choix du client</strong>, car donner de l'argent directement n'est pas autorisé / hors cadre), tout en gardant <strong>zéro surfacturation</strong> et une <strong>gestion complète avec toutes les assurances</strong>.
+          Parce qu'<strong>ANJOU VITRAGE</strong> n'a pas de local fixe à entretenir et ne verse pas de cadeaux aux assurances pour obtenir des rendez-vous : nous choisissons d'offrir votre <strong>franchise</strong> et de reverser directement <strong>100 € à 300 €</strong> aux clients (sous forme de <strong>chèque cadeau au choix du client</strong>), tout en gardant <strong>zéro surfacturation</strong>, <strong>aucune avance de frais</strong> et une <strong>gestion complète avec toutes les assurances</strong>.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-2">
+        <h3 class="text-base font-extrabold text-slate-900">Dois-je avancer de l'argent le jour de l'intervention ?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          <strong>Non, il n'y a aucune avance de frais.</strong> Votre compagnie d'assurance règle directement l'intervention et votre franchise est offerte par <strong>ANJOU VITRAGE</strong>.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-2">
+        <h3 class="text-base font-extrabold text-slate-900">Mon assureur peut-il m'obliger à aller dans un autre garage ?</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          <strong>Non.</strong> Grâce à la <strong>Loi Hamon</strong>, vous êtes totalement libre de choisir le réparateur de votre choix (y compris ANJOU VITRAGE à domicile) sans perdre vos garanties.
         </p>
       </div>
 
@@ -214,13 +389,6 @@
         <h3 class="text-base font-extrabold text-slate-900">Intervenez-vous vraiment 7j/7 à domicile dans tout le Grand Ouest ?</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
           Oui, nous intervenons <strong>7 jours sur 7</strong> directement à votre domicile ou sur votre lieu de travail dans tout le <strong>Grand Ouest</strong>.
-        </p>
-      </div>
-
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-2">
-        <h3 class="text-base font-extrabold text-slate-900">Y a-t-il un risque de reste à charge à cause d'une surfacturation ?</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          <strong>Non, nous ne surfacturons pas.</strong> Il n'y a donc pas de risque de reste à charge lié à une surfacturation, et nous gérons le dossier avec <strong>toutes les assurances</strong>.
         </p>
       </div>
     </div>
@@ -245,139 +413,142 @@
           <p class="text-base font-bold text-white mt-1 break-all">anjouvitragegestion@gmail.com</p>
         </a>
 
-        <!-- REMPLACE # PAR TON LIEN WHATSAPP (ex: https://wa.me/33744229659) -->
-        <a id="contact-whatsapp" href="#" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+        <a href="https://wa.me/33744229659" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
           <p class="text-xs font-bold uppercase text-emerald-300">WhatsApp</p>
-          <p class="text-sm font-semibold text-slate-300 mt-1">À renseigner (07 44 22 96 59)</p>
+          <p class="text-sm font-semibold text-slate-200 mt-1">07 44 22 96 59 (Message direct)</p>
         </a>
 
-        <!-- REMPLACE # PAR TON LIEN FACEBOOK -->
-        <a id="contact-facebook" href="#" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+        <a href="https://www.facebook.com/anjouvitrage" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
           <p class="text-xs font-bold uppercase text-blue-300">Facebook</p>
-          <p class="text-sm font-semibold text-slate-300 mt-1">À renseigner</p>
+          <p class="text-sm font-semibold text-slate-200 mt-1">@anjouvitrage</p>
         </a>
 
-        <!-- REMPLACE # PAR TON LIEN INSTAGRAM -->
-        <a id="contact-instagram" href="#" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+        <a href="https://www.instagram.com/anjouvitrage" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
           <p class="text-xs font-bold uppercase text-pink-300">Instagram</p>
-          <p class="text-sm font-semibold text-slate-300 mt-1">À renseigner</p>
+          <p class="text-sm font-semibold text-slate-200 mt-1">@anjouvitrage</p>
         </a>
 
-        <!-- REMPLACE # PAR TON LIEN SNAPCHAT -->
-        <a id="contact-snapchat" href="#" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
+        <a href="https://www.snapchat.com/add/anjouvitrage" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700/80 border border-slate-700 rounded-2xl p-5 transition block">
           <p class="text-xs font-bold uppercase text-amber-300">Snapchat</p>
-          <p class="text-sm font-semibold text-slate-300 mt-1">À renseigner</p>
+          <p class="text-sm font-semibold text-slate-200 mt-1">@anjouvitrage</p>
         </a>
       </div>
     </div>
   </section>
 
-<!-- FOOTER PROFESSIONNEL & LÉGAL ANJOU VITRAGE -->
-<footer class="bg-slate-900 text-slate-300 pt-12 pb-28 px-4 border-t border-slate-800">
-  <div class="max-w-6xl mx-auto space-y-8">
-    
-    <!-- Haut du footer : Identité + Avis Google -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-slate-800 pb-8">
-      <div>
-        <h3 class="text-white font-extrabold text-lg tracking-wide">ANJOU VITRAGE</h3>
-        <p class="text-sm text-slate-400 mt-1">Intervention mobile 7j/7 à domicile dans tout le Grand Ouest • Toutes assurances • Zéro surfacturation.</p>
-        <p class="text-xs text-emerald-400 font-semibold mt-1">🎁 100 € à 300 € en chèque cadeau au choix du client</p>
-      </div>
+  <!-- FOOTER PROFESSIONNEL & LÉGAL ANJOU VITRAGE -->
+  <footer class="bg-slate-950 text-slate-300 pt-12 pb-28 px-4 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-slate-800 pb-8">
+        <div>
+          <h3 class="text-white font-extrabold text-lg tracking-wide">ANJOU VITRAGE</h3>
+          <p class="text-sm text-slate-400 mt-1">Intervention mobile 7j/7 à domicile dans tout le Grand Ouest • Toutes assurances • Franchise offerte • Aucune avance de frais.</p>
+          <p class="text-xs text-emerald-400 font-semibold mt-1">🎁 100 € à 300 € en chèque cadeau au choix du client</p>
+        </div>
 
-      <!-- Encart Avis Clients -->
-      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl px-4 py-3 flex items-center gap-3 shrink-0">
-        <div class="text-amber-400 text-lg leading-none">★★★★★</div>
-        <div class="text-xs">
-          <p class="text-white font-bold">Avis Clients Vérifiés</p>
-          <p class="text-slate-400">Intervention rapide & soignée</p>
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl px-4 py-3 flex items-center gap-3 shrink-0">
+          <div class="text-amber-400 text-lg leading-none">★★★★★</div>
+          <div class="text-xs">
+            <p class="text-white font-bold">Avis Clients Vérifiés</p>
+            <p class="text-slate-400">Intervention rapide & soignée</p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Liens légaux obligatoires -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-      <ul class="space-y-3 font-medium">
-        <li><button type="button" onclick="document.getElementById('modal-mentions').classList.remove('hidden')" class="hover:text-white transition">Mentions légales</button></li>
-        <li><button type="button" onclick="document.getElementById('modal-confidentialite').classList.remove('hidden')" class="hover:text-white transition">Politique de confidentialité (RGPD)</button></li>
-        <li><button type="button" onclick="document.getElementById('modal-cookies').classList.remove('hidden')" class="hover:text-white transition">Gérer mes cookies</button></li>
-      </ul>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+        <ul class="space-y-3 font-medium">
+          <li><button type="button" onclick="document.getElementById('modal-mentions').classList.remove('hidden')" class="hover:text-white transition">Mentions légales</button></li>
+          <li><button type="button" onclick="document.getElementById('modal-confidentialite').classList.remove('hidden')" class="hover:text-white transition">Politique de confidentialité (RGPD)</button></li>
+          <li><button type="button" onclick="document.getElementById('modal-cookies').classList.remove('hidden')" class="hover:text-white transition">Gérer mes cookies</button></li>
+        </ul>
 
-      <div class="space-y-3">
-        <p class="text-white font-bold">Contact direct 7j/7 :</p>
-        <p class="text-sm">📞 <a href="tel:0744229659" class="text-emerald-400 font-bold hover:underline">07 44 22 96 59</a></p>
-        <p class="text-sm">✉️ <a href="mailto:anjouvitragegestion@gmail.com" class="hover:underline">anjouvitragegestion@gmail.com</a></p>
-        <p class="text-xs text-slate-400">📍 Siège : 2 Rue de la Martinellerie, 49800 Trélazé (Déplacement Grand Ouest)</p>
+        <div class="space-y-3">
+          <p class="text-white font-bold">Contact direct 7j/7 :</p>
+          <p class="text-sm">📞 <a href="tel:0744229659" class="text-emerald-400 font-bold hover:underline">07 44 22 96 59</a></p>
+          <p class="text-sm">✉️ <a href="mailto:anjouvitragegestion@gmail.com" class="hover:underline">anjouvitragegestion@gmail.com</a></p>
+          <p class="text-xs text-slate-400">📍 Siège : 2 Rue de la Martinellerie, 49800 Trélazé (Déplacement Grand Ouest)</p>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-white font-bold">Suivez-nous :</span>
+          <a href="https://wa.me/33744229659" target="_blank" rel="noopener" class="px-3 py-1.5 bg-slate-800 hover:bg-emerald-600 text-white rounded-lg font-semibold transition">WhatsApp</a>
+          <a href="https://www.instagram.com/anjouvitrage" target="_blank" rel="noopener" class="px-3 py-1.5 bg-slate-800 hover:bg-pink-600 text-white rounded-lg font-semibold transition">Instagram</a>
+          <a href="https://www.snapchat.com/add/anjouvitrage" target="_blank" rel="noopener" class="px-3 py-1.5 bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-white rounded-lg font-semibold transition">Snapchat</a>
+          <a href="https://www.facebook.com/anjouvitrage" target="_blank" rel="noopener" class="px-3 py-1.5 bg-slate-800 hover:bg-blue-600 text-white rounded-lg font-semibold transition">Facebook</a>
+        </div>
+        <p>© 2026 ANJOU VITRAGE — SIRET 945 060 788 00011 — Tous droits réservés</p>
       </div>
     </div>
+  </footer>
 
-    <!-- Réseaux sociaux + Copyright -->
-    <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="flex items-center gap-4">
-        <span class="text-white font-bold">Suivez-nous :</span>
-        <a href="https://wa.me/33744229659" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-emerald-600 text-white rounded-lg font-semibold transition">WhatsApp</a>
-        <a href="#" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-semibold transition">Instagram</a>
-        <a href="#" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-semibold transition">TikTok</a>
-        <a href="#" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-semibold transition">Facebook</a>
+  <!-- BOUTON FLOTTANT PERMANENT EN BAS D'ÉCRAN -->
+  <div class="fixed bottom-0 inset-x-0 z-40 p-3 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent pointer-events-none">
+    <div class="max-w-md mx-auto flex gap-2 pointer-events-auto">
+      <a href="#prendre-rdv" class="flex-1 py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm rounded-full shadow-xl text-center transition">
+        🎁 Connaître mon offre / RDV
+      </a>
+      <a href="tel:0744229659" class="py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-full shadow-xl border border-slate-700 text-center">
+        📞 Appeler
+      </a>
+    </div>
+  </div>
+
+  <!-- MODALE MENTIONS LÉGALES -->
+  <div id="modal-mentions" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 max-w-lg w-full rounded-2xl p-6 space-y-3 max-h-[85vh] overflow-y-auto text-xs leading-relaxed">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h4 class="font-extrabold text-base">Mentions Légales</h4>
+        <button onclick="document.getElementById('modal-mentions').classList.add('hidden')" class="text-xl font-bold">&times;</button>
       </div>
-      <p>© 2026 ANJOU VITRAGE — SIRET 945 060 788 00011 — Tous droits réservés</p>
+      <p><strong>Éditeur du site :</strong> ANJOU VITRAGE — 2 Rue de la Martinellerie, 49800 Trélazé.</p>
+      <p><strong>SIRET :</strong> 945 060 788 00011 • <strong>Code APE :</strong> 4520A • <strong>TVA :</strong> FR28945060788</p>
+      <p><strong>Contact :</strong> 07 44 22 96 59 • anjouvitragegestion@gmail.com</p>
+      <p><strong>Hébergement :</strong> Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
     </div>
   </div>
-</footer>
 
-<!-- BOUTON FLOTTANT PERMANENT EN BAS D'ÉCRAN (MOBILE & DESKTOP) -->
-<div class="fixed bottom-0 inset-x-0 z-40 p-3 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent pointer-events-none">
-  <div class="max-w-md mx-auto flex gap-2 pointer-events-auto">
-    <a href="#rdv" class="flex-1 py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm rounded-full shadow-xl text-center transition">
-      📅 Prendre rendez-vous
-    </a>
-    <a href="tel:0744229659" class="py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-full shadow-xl border border-slate-700 text-center">
-      📞 Appeler
-    </a>
-  </div>
-</div>
-
-<!-- MODALE MENTIONS LÉGALES -->
-<div id="modal-mentions" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-  <div class="bg-white text-slate-900 max-w-lg w-full rounded-2xl p-6 space-y-3 max-h-[85vh] overflow-y-auto text-xs leading-relaxed">
-    <div class="flex justify-between items-center border-b pb-2">
-      <h4 class="font-extrabold text-base">Mentions Légales</h4>
-      <button onclick="document.getElementById('modal-mentions').classList.add('hidden')" class="text-xl font-bold">&times;</button>
+  <!-- MODALE POLITIQUE DE CONFIDENTIALITÉ (RGPD) -->
+  <div id="modal-confidentialite" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 max-w-lg w-full rounded-2xl p-6 space-y-3 max-h-[85vh] overflow-y-auto text-xs leading-relaxed">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h4 class="font-extrabold text-base">Politique de Confidentialité (RGPD)</h4>
+        <button onclick="document.getElementById('modal-confidentialite').classList.add('hidden')" class="text-xl font-bold">&times;</button>
+      </div>
+      <p>Les informations recueillies via nos formulaires (nom, téléphone, e-mail, immatriculation, franchise, adresse d'intervention) sont enregistrées uniquement par <strong>ANJOU VITRAGE</strong> pour estimer votre offre, gérer votre dossier bris de glace, planifier l'intervention à domicile et effectuer la prise en charge auprès de votre assurance.</p>
+      <p>Vos données ne sont jamais revendues. Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos données à : <strong>anjouvitragegestion@gmail.com</strong>.</p>
     </div>
-    <p><strong>Éditeur du site :</strong> ANJOU VITRAGE — 2 Rue de la Martinellerie, 49800 Trélazé.</p>
-    <p><strong>SIRET :</strong> 945 060 788 00011 • <strong>Code APE :</strong> 4520A • <strong>TVA :</strong> FR28945060788</p>
-    <p><strong>Contact :</strong> 07 44 22 96 59 • anjouvitragegestion@gmail.com</p>
-    <p><strong>Hébergement :</strong> Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
   </div>
-</div>
 
-<!-- MODALE POLITIQUE DE CONFIDENTIALITÉ (RGPD) -->
-<div id="modal-confidentialite" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-  <div class="bg-white text-slate-900 max-w-lg w-full rounded-2xl p-6 space-y-3 max-h-[85vh] overflow-y-auto text-xs leading-relaxed">
-    <div class="flex justify-between items-center border-b pb-2">
-      <h4 class="font-extrabold text-base">Politique de Confidentialité (RGPD)</h4>
-      <button onclick="document.getElementById('modal-confidentialite').classList.add('hidden')" class="text-xl font-bold">&times;</button>
+  <!-- MODALE COOKIES -->
+  <div id="modal-cookies" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 max-w-md w-full rounded-2xl p-6 space-y-4 text-xs">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h4 class="font-extrabold text-base">Gestion des cookies</h4>
+        <button onclick="document.getElementById('modal-cookies').classList.add('hidden')" class="text-xl font-bold">&times;</button>
+      </div>
+      <p>Ce site utilise uniquement des cookies techniques nécessaires au bon fonctionnement de la prise de rendez-vous.</p>
+      <button onclick="document.getElementById('modal-cookies').classList.add('hidden')" class="w-full py-2.5 bg-slate-900 text-white font-bold rounded-xl">Accepter et fermer</button>
     </div>
-    <p>Les informations recueillies via nos formulaires (nom, téléphone, e-mail, immatriculation, photos du véhicule et carte grise) sont enregistrées uniquement par <strong>ANJOU VITRAGE</strong> pour la gestion de votre dossier bris de glace, la planification de l'intervention à domicile et la prise en charge auprès de votre assurance.</p>
-    <p>Vos données ne sont jamais revendues. Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos données à : <strong>anjouvitragegestion@gmail.com</strong>.</p>
   </div>
-</div>
-
-<!-- MODALE COOKIES -->
-<div id="modal-cookies" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-  <div class="bg-white text-slate-900 max-w-md w-full rounded-2xl p-6 space-y-4 text-xs">
-    <div class="flex justify-between items-center border-b pb-2">
-      <h4 class="font-extrabold text-base">Gestion des cookies</h4>
-      <button onclick="document.getElementById('modal-cookies').classList.add('hidden')" class="text-xl font-bold">&times;</button>
-    </div>
-    <p>Ce site utilise uniquement des cookies techniques nécessaires au bon fonctionnement de la prise de rendez-vous.</p>
-    <button onclick="document.getElementById('modal-cookies').classList.add('hidden')" class="w-full py-2.5 bg-slate-900 text-white font-bold rounded-xl">Accepter et fermer</button>
-  </div>
-</div>
 
   <script>
     const SUPABASE_URL = "https://srrrvxcxxzgctmnyuhua.supabase.co";
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNycnJ2eGN4eHpnY3Rtbnl1aHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5MzYzNjIsImV4cCI6MjA4OTUxMjM2Mn0.d0LzzdQRVwFz25i3nJ121763kMycn2aGN4npeY3RbnI";
     const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    function toggleFranchiseMontant() {
+      const selected = document.querySelector('input[name="franchise_type"]:checked')?.value;
+      const wrapper = document.getElementById('franchise-montant-wrapper');
+      const input = document.getElementById('p-franchise-montant');
+      if (selected === 'montant') {
+        wrapper.classList.remove('hidden');
+      } else {
+        wrapper.classList.add('hidden');
+        input.value = '';
+      }
+    }
 
     async function submitProspect(e) {
       e.preventDefault();
@@ -392,10 +563,55 @@
       const adresse = document.getElementById('p-adresse').value.trim();
       const notes = document.getElementById('p-notes').value.trim();
 
+      const franchiseType = document.querySelector('input[name="franchise_type"]:checked')?.value;
+      const franchiseMontantRaw = document.getElementById('p-franchise-montant').value.trim();
+      let franchiseInfo = "Franchise : Je ne sais pas";
+      if (franchiseType === 'aucune') {
+        franchiseInfo = "Franchise : Aucune (0,00 €)";
+      } else if (franchiseType === 'montant') {
+        const montantFormate = franchiseMontantRaw !== "" ? `${parseFloat(franchiseMontantRaw).toFixed(2)} €` : "Non précisé";
+        franchiseInfo = `Franchise : ${montantFormate}`;
+      }
+
       btn.disabled = true;
       btn.textContent = "Enregistrement en cours...";
       statusEl.className = "hidden text-sm font-semibold rounded-xl p-3.5 border";
 
       const resumeNotes = [
         notes,
-        email ? `E
+        franchiseInfo,
+        email ? `E-mail : ${email}` : ""
+      ].filter(Boolean).join(" | ");
+
+      try {
+        if (!sbClient) throw new Error("Client Supabase indisponible.");
+
+        const { error } = await sbClient.from('clients').insert([{
+          nom: nom,
+          telephone: tel,
+          email: email,
+          vehicule: vehicule,
+          assurance: assurance,
+          adresse: adresse,
+          notes: resumeNotes,
+          statut: 'À commander'
+        }]);
+
+        if (error) throw error;
+
+        statusEl.textContent = "✅ Votre demande est bien enregistrée ! Notre équipe vous recontacte très rapidement au " + tel + " pour vous confirmer votre offre (100 € à 300 € en chèque cadeau) et votre créneau.";
+        statusEl.className = "text-sm font-semibold rounded-xl p-3.5 border bg-emerald-50 border-emerald-300 text-emerald-900";
+        document.getElementById('prospect-form').reset();
+        toggleFranchiseMontant();
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = "⚠️ Une erreur est survenue lors de l'envoi. Appelez-nous directement au 07 44 22 96 59 (7j/7).";
+        statusEl.className = "text-sm font-semibold rounded-xl p-3.5 border bg-red-50 border-red-300 text-red-900";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Connaître mon offre & Valider ma demande";
+      }
+    }
+  </script>
+</body>
+</html>
