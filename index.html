@@ -553,6 +553,17 @@
       }
     }
 
+    function extractPlaqueAndVehicule(raw) {
+      const text = (raw || '').trim();
+      const sivMatch = text.match(/\b([A-Z]{2}[\s\-]?\d{3}[\s\-]?[A-Z]{2})\b/i);
+      const oldMatch = text.match(/\b(\d{1,4}[\s\-]?[A-Z]{1,3}[\s\-]?\d{2})\b/i);
+      const found = sivMatch || oldMatch;
+      if (!found) return { vehicule: text, plaque: '' };
+      const plaque = found[1].toUpperCase().replace(/\s+/g, '-');
+      const vehicule = text.replace(found[0], '').replace(/^[\s\-—–,]+|[\s\-—–,]+$/g, '').trim() || text;
+      return { vehicule, plaque };
+    }
+
     async function submitProspect(e) {
       e.preventDefault();
       const btn = document.getElementById('p-submit-btn');
@@ -561,10 +572,12 @@
       const nom = document.getElementById('p-nom').value.trim();
       const tel = document.getElementById('p-tel').value.trim();
       const email = document.getElementById('p-email').value.trim();
-      const vehicule = document.getElementById('p-vehicule').value.trim();
+      const vehiculeRaw = document.getElementById('p-vehicule').value.trim();
       const assurance = document.getElementById('p-assurance').value.trim();
       const adresse = document.getElementById('p-adresse').value.trim();
       const notes = document.getElementById('p-notes').value.trim();
+
+      const { vehicule, plaque } = extractPlaqueAndVehicule(vehiculeRaw);
 
       const franchiseType = document.querySelector('input[name="franchise_type"]:checked')?.value;
       const franchiseMontantRaw = document.getElementById('p-franchise-montant').value.trim().replace(',', '.');
@@ -582,23 +595,26 @@
       statusEl.className = "hidden text-sm font-semibold rounded-xl p-3.5 border";
 
       const resumeNotes = [
-        notes,
+        "🌟 PROSPECT SITE INTERNET",
         franchiseInfo,
-        email ? `E-mail : ${email}` : ""
+        notes
       ].filter(Boolean).join(" | ");
 
       try {
         if (!sbClient) throw new Error("Client Supabase indisponible.");
 
-        const { error } = await sbClient.from('clients').insert([{
-          nom: nom,
+        const { error } = await sbClient.from('dossiers').insert([{
+          statut: 'prospect',
+          client_nom: nom,
           telephone: tel,
           email: email,
-          vehicule: vehicule,
+          contact: [tel, email].filter(Boolean).join(' • '),
+          voiture_modele: vehicule,
+          plaque: plaque,
           assurance: assurance,
           adresse: adresse,
           notes: resumeNotes,
-          statut: 'À commander'
+          annee: new Date().getFullYear()
         }]);
 
         if (error) throw error;
@@ -609,7 +625,8 @@
         toggleFranchiseMontant();
       } catch (err) {
         console.error(err);
-        statusEl.textContent = "⚠️ Une erreur est survenue lors de l'envoi. Appelez-nous directement au 07 44 22 96 59 (7j/7).";
+        const detail = err?.message || err?.error_description || JSON.stringify(err);
+        statusEl.textContent = "⚠️ Erreur : " + detail;
         statusEl.className = "text-sm font-semibold rounded-xl p-3.5 border bg-red-50 border-red-300 text-red-900";
       } finally {
         btn.disabled = false;
