@@ -538,7 +538,8 @@
 
   <script>
     const SUPABASE_URL = "https://srrrvxcxxzgctmnyuhua.supabase.co";
-    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNycnJ2eGN4eHpnY3Rtbnl1aHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5MzYzNjIsImV4cCI6MjA4OTUxMjM2Mn0.d0LzzdQRVwFz25i3nJ121763kMycn2aGN4npeY3RbnI";
+    // Remplacez la valeur ci-dessous par la clé "anon" "public" (ou publishable) copiée depuis Supabase -> Project Settings -> API
+    const SUPABASE_KEY = "COLLE_TA_CLE_ANON_SUPABASE_ICI";
     const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     function toggleFranchiseMontant() {
@@ -602,6 +603,9 @@
 
       try {
         if (!sbClient) throw new Error("Client Supabase indisponible.");
+        if (!SUPABASE_KEY || SUPABASE_KEY === "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNycnJ2eGN4eHpnY3Rtbnl1aHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNzEzNzcsImV4cCI6MjExMTY0NzM3N30.xiaLtRuX0YhyTGC4hbIY8dyxZys30-YjJ9VpYWKpAZU") {
+          throw new Error("Clé Supabase manquante dans le script.");
+        }
 
         const { error } = await sbClient.from('dossiers').insert([{
           statut: 'prospect',
@@ -635,4 +639,4 @@
     }
   </script>
 </body>
-</html>
+  </html>
