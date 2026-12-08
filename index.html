@@ -281,7 +281,7 @@
       </div>
 
       <form id="prospect-form" onsubmit="submitProspect(event)" class="space-y-4">
-        <!-- CHOIX VISUEL DE LA VITRE ENDOMMAGÉE (VOITURE 3/4 + VITRES EN VERT) -->
+        <!-- CHOIX VISUEL DE LA VITRE ENDOMMAGÉE (SUV RÉCENT FACE 3/4 AVANT DROIT + VITRES VERTES) -->
         <div class="bg-white border border-slate-300 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <label class="block text-xs font-bold uppercase text-slate-700">Quelle vitre est endommagée ?</label>
@@ -290,169 +290,222 @@
           <input type="hidden" id="p-vitrage" value="Pare-brise" />
 
           <div class="grid grid-cols-2 gap-3">
-            <!-- 1. Pare-brise (3/4 avant) -->
+            <!-- 1. Pare-brise (SUV récent 3/4 avant droit) -->
             <button type="button" onclick="selectVitrage('Pare-brise', this)" class="vitrage-card active group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/50 shadow-xs transition text-center">
-              <svg class="w-28 h-20 sm:w-32 sm:h-24" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg class="w-32 h-24 sm:w-36 sm:h-28" viewBox="0 0 210 125" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="carBodyFront" x1="20" y1="25" x2="160" y2="85" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="suvBody1" x1="15" y1="20" x2="195" y2="95" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#F8FAFC"/>
-                    <stop offset="60%" stop-color="#E2E8F0"/>
+                    <stop offset="55%" stop-color="#E2E8F0"/>
                     <stop offset="100%" stop-color="#CBD5E1"/>
                   </linearGradient>
-                  <linearGradient id="glassGreenFront" x1="85" y1="30" x2="128" y2="56" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="suvGreen1" x1="108" y1="24" x2="164" y2="54" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#34D399"/>
                     <stop offset="100%" stop-color="#10B981"/>
                   </linearGradient>
                 </defs>
-                <!-- Ombre -->
-                <ellipse cx="92" cy="93" rx="64" ry="6.5" fill="#CBD5E1" fill-opacity="0.7"/>
-                <!-- Roue arrière -->
-                <circle cx="52" cy="79" r="14.5" fill="#0F172A"/>
-                <circle cx="52" cy="79" r="9" fill="#475569"/>
-                <circle cx="52" cy="79" r="4" fill="#E2E8F0"/>
-                <!-- Roue avant -->
-                <circle cx="136" cy="78" r="14.5" fill="#0F172A"/>
-                <circle cx="136" cy="78" r="9" fill="#475569"/>
-                <circle cx="136" cy="78" r="4" fill="#E2E8F0"/>
-                <!-- Carrosserie 3/4 avant sculptée -->
-                <path d="M22 70 C21 63, 25 56, 35 53 L56 49 L81 28 C86 24, 93 23, 101 23 L123 23 C128 23, 132 26, 136 31 L153 51 L162 55 C166 57, 168 62, 167 68 L164 76 L151 76 C150 66, 144 61, 136 61 C128 61, 122 66, 121 76 L67 76 C66 66, 60 61, 52 61 C44 61, 38 66, 37 76 L24 76 Z" fill="url(#carBodyFront)" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
-                <!-- Reflet capot -->
-                <path d="M126 53 L154 54" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-                <!-- PARE-BRISE EN VERT -->
-                <path d="M99 28 L122 28 C125 28, 128 30, 130 33 L143 50 L108 50 Z" fill="url(#glassGreenFront)" stroke="#047857" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M107 32 L115 47" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-                <!-- Vitres latérales neutres -->
-                <path d="M62 50 L82 31 C84 29, 87 28, 91 28 L95 28 L104 50 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M38 53 L58 50 L58 56 L36 59 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
-                <!-- Montants & portières -->
-                <path d="M105 50 L103 75" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M74 50 L72 75" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M35 55 L154 53" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
-                <rect x="109" y="55" width="9" height="2.8" rx="1.4" fill="#64748B"/>
-                <rect x="78" y="55" width="9" height="2.8" rx="1.4" fill="#64748B"/>
-                <!-- Phare avant -->
-                <path d="M152 54 L164 58 L158 63 L149 59 Z" fill="#FDE047" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                <!-- Feu arrière -->
-                <path d="M24 56 L31 56 L30 62 L23 62 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Ombre portée réaliste -->
+                <ellipse cx="106" cy="107" rx="82" ry="7" fill="#CBD5E1" fill-opacity="0.75"/>
+                <!-- Roue avant gauche (aperçue sous le pare-chocs) -->
+                <rect x="174" y="80" width="12" height="19" rx="5" fill="#1E293B"/>
+                <!-- Silhouette SUV moderne 3/4 avant droit -->
+                <path d="M16 74 L14 61 C14 55, 17 48, 22 44 L31 24 C34 20, 40 18, 48 18 L104 18 C111 18, 117 20, 123 25 L148 45 L178 49 C187 51, 193 56, 195 64 L196 77 C196 82, 192 86, 186 87 L156 89 L144 89 L72 91 L58 91 L22 87 C18 86, 16 82, 16 74 Z" fill="url(#suvBody1)" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Becquet arrière + barres de toit SUV -->
+                <path d="M26 22 L33 17 L44 18" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 15.5 L103 15.5" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Passages de roues SUV noirs texturés -->
+                <path d="M24 87 C24 72, 33 65, 43 65 C53 65, 61 72, 61 89" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <path d="M111 89 C111 71, 121 63, 134 63 C147 63, 156 71, 156 89" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <!-- Bas de caisse SUV noir -->
+                <path d="M61 86 L111 86 L111 90 L61 90 Z" fill="#1E293B"/>
+                <!-- PARE-BRISE EN VERT (vue 3/4 avant droit) -->
+                <path d="M107 23 L121 23 C125 23, 129 25, 133 29 L167 48 L122 50 Z" fill="url(#suvGreen1)" stroke="#047857" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M119 27 L132 46" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+                <!-- Vitres latérales droites (neutres) -->
+                <path d="M77 49 L79 23 L101 23 L114 49 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M47 49 L50 23 L74 23 L73 49 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M27 45 L34 25 L45 23 L43 48 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+                <!-- Rétroviseur droit -->
+                <path d="M112 46 L122 44 L123 50 L113 51 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Lignes de caisse sculptées & portières -->
+                <path d="M23 51 L117 51" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M115 51 L113 85" stroke="#0F172A" stroke-width="1.4"/>
+                <path d="M75 49 L73 85" stroke="#0F172A" stroke-width="1.4"/>
+                <rect x="82" y="56" width="9" height="2.6" rx="1.3" fill="#64748B"/>
+                <rect x="52" y="56" width="8" height="2.6" rx="1.3" fill="#64748B"/>
+                <!-- Face avant SUV : Calandre moderne + Phares LED effilés -->
+                <path d="M166 57 L191 56 L193 68 L168 71 Z" fill="#1E293B" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M170 61 L190 60 M171 65 L190 64" stroke="#64748B" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- Phare LED avant droit -->
+                <path d="M144 52 L166 53 L163 59 L142 57 Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M145 54 L164 55" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+                <!-- Phare LED avant gauche -->
+                <path d="M188 52 L195 54 L194 58 L187 56 Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+                <!-- Sabot de protection avant SUV -->
+                <path d="M166 78 L192 76 L190 83 L165 85 Z" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+                <!-- Feu arrière droit -->
+                <path d="M16 49 L24 49 L23 56 L15 56 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Roue arrière droite (jante alliage) -->
+                <circle cx="42" cy="87" r="14.5" fill="#0F172A"/>
+                <circle cx="42" cy="87" r="9.5" fill="#64748B"/>
+                <circle cx="42" cy="87" r="4" fill="#F8FAFC"/>
+                <!-- Roue avant droite (jante alliage) -->
+                <circle cx="134" cy="88" r="16" fill="#0F172A"/>
+                <circle cx="134" cy="88" r="10.5" fill="#64748B"/>
+                <circle cx="134" cy="88" r="4.5" fill="#F8FAFC"/>
               </svg>
               <span class="mt-1 text-xs sm:text-sm font-extrabold text-slate-900">Pare-brise</span>
             </button>
 
-            <!-- 2. Vitre latérale (3/4 avant) -->
+            <!-- 2. Vitre latérale (SUV récent 3/4 avant droit) -->
             <button type="button" onclick="selectVitrage('Vitre latérale', this)" class="vitrage-card group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-slate-300 transition text-center">
-              <svg class="w-28 h-20 sm:w-32 sm:h-24" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg class="w-32 h-24 sm:w-36 sm:h-28" viewBox="0 0 210 125" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="carBodySide" x1="20" y1="25" x2="160" y2="85" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="suvBody2" x1="15" y1="20" x2="195" y2="95" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#F8FAFC"/>
-                    <stop offset="60%" stop-color="#E2E8F0"/>
+                    <stop offset="55%" stop-color="#E2E8F0"/>
                     <stop offset="100%" stop-color="#CBD5E1"/>
                   </linearGradient>
-                  <linearGradient id="glassGreenSide" x1="40" y1="28" x2="104" y2="56" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="suvGreen2" x1="28" y1="22" x2="114" y2="52" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#34D399"/>
                     <stop offset="100%" stop-color="#10B981"/>
                   </linearGradient>
                 </defs>
-                <ellipse cx="92" cy="93" rx="64" ry="6.5" fill="#CBD5E1" fill-opacity="0.7"/>
-                <circle cx="52" cy="79" r="14.5" fill="#0F172A"/>
-                <circle cx="52" cy="79" r="9" fill="#475569"/>
-                <circle cx="52" cy="79" r="4" fill="#E2E8F0"/>
-                <circle cx="136" cy="78" r="14.5" fill="#0F172A"/>
-                <circle cx="136" cy="78" r="9" fill="#475569"/>
-                <circle cx="136" cy="78" r="4" fill="#E2E8F0"/>
-                <path d="M22 70 C21 63, 25 56, 35 53 L56 49 L81 28 C86 24, 93 23, 101 23 L123 23 C128 23, 132 26, 136 31 L153 51 L162 55 C166 57, 168 62, 167 68 L164 76 L151 76 C150 66, 144 61, 136 61 C128 61, 122 66, 121 76 L67 76 C66 66, 60 61, 52 61 C44 61, 38 66, 37 76 L24 76 Z" fill="url(#carBodySide)" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <ellipse cx="106" cy="107" rx="82" ry="7" fill="#CBD5E1" fill-opacity="0.75"/>
+                <rect x="174" y="80" width="12" height="19" rx="5" fill="#1E293B"/>
+                <path d="M16 74 L14 61 C14 55, 17 48, 22 44 L31 24 C34 20, 40 18, 48 18 L104 18 C111 18, 117 20, 123 25 L148 45 L178 49 C187 51, 193 56, 195 64 L196 77 C196 82, 192 86, 186 87 L156 89 L144 89 L72 91 L58 91 L22 87 C18 86, 16 82, 16 74 Z" fill="url(#suvBody2)" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M26 22 L33 17 L44 18" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 15.5 L103 15.5" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M24 87 C24 72, 33 65, 43 65 C53 65, 61 72, 61 89" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <path d="M111 89 C111 71, 121 63, 134 63 C147 63, 156 71, 156 89" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <path d="M61 86 L111 86 L111 90 L61 90 Z" fill="#1E293B"/>
                 <!-- Pare-brise neutre -->
-                <path d="M99 28 L122 28 C125 28, 128 30, 130 33 L143 50 L108 50 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M107 23 L121 23 C125 23, 129 25, 133 29 L167 48 L122 50 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
                 <!-- VITRES LATÉRALES EN VERT -->
-                <path d="M62 50 L82 31 C84 29, 87 28, 91 28 L95 28 L104 50 Z" fill="url(#glassGreenSide)" stroke="#047857" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M37 53 L58 50 L58 56 L35 59 Z" fill="url(#glassGreenSide)" stroke="#047857" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M74 34 L82 47" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-                <path d="M105 50 L103 75" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M74 50 L72 75" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M35 55 L154 53" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
-                <rect x="109" y="55" width="9" height="2.8" rx="1.4" fill="#64748B"/>
-                <rect x="78" y="55" width="9" height="2.8" rx="1.4" fill="#64748B"/>
-                <path d="M152 54 L164 58 L158 63 L149 59 Z" fill="#FDE047" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                <path d="M24 56 L31 56 L30 62 L23 62 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M77 49 L79 23 L101 23 L114 49 Z" fill="url(#suvGreen2)" stroke="#047857" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M47 49 L50 23 L74 23 L73 49 Z" fill="url(#suvGreen2)" stroke="#047857" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M27 45 L34 25 L45 23 L43 48 Z" fill="url(#suvGreen2)" stroke="#047857" stroke-width="2.1" stroke-linejoin="round"/>
+                <path d="M88 27 L96 45" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+                <path d="M112 46 L122 44 L123 50 L113 51 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M23 51 L117 51" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M115 51 L113 85" stroke="#0F172A" stroke-width="1.4"/>
+                <path d="M75 49 L73 85" stroke="#0F172A" stroke-width="1.4"/>
+                <rect x="82" y="56" width="9" height="2.6" rx="1.3" fill="#64748B"/>
+                <rect x="52" y="56" width="8" height="2.6" rx="1.3" fill="#64748B"/>
+                <path d="M166 57 L191 56 L193 68 L168 71 Z" fill="#1E293B" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M170 61 L190 60 M171 65 L190 64" stroke="#64748B" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M144 52 L166 53 L163 59 L142 57 Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M188 52 L195 54 L194 58 L187 56 Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M166 78 L192 76 L190 83 L165 85 Z" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M16 49 L24 49 L23 56 L15 56 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="42" cy="87" r="14.5" fill="#0F172A"/>
+                <circle cx="42" cy="87" r="9.5" fill="#64748B"/>
+                <circle cx="42" cy="87" r="4" fill="#F8FAFC"/>
+                <circle cx="134" cy="88" r="16" fill="#0F172A"/>
+                <circle cx="134" cy="88" r="10.5" fill="#64748B"/>
+                <circle cx="134" cy="88" r="4.5" fill="#F8FAFC"/>
               </svg>
               <span class="mt-1 text-xs sm:text-sm font-extrabold text-slate-900">Vitre latérale</span>
             </button>
 
-            <!-- 3. Lunette arrière (3/4 arrière) -->
+            <!-- 3. Lunette arrière (SUV récent 3/4 avant droit avec lunette arrière mise en évidence) -->
             <button type="button" onclick="selectVitrage('Lunette arrière', this)" class="vitrage-card group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-slate-300 transition text-center">
-              <svg class="w-28 h-20 sm:w-32 sm:h-24" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg class="w-32 h-24 sm:w-36 sm:h-28" viewBox="0 0 210 125" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="carBodyRear" x1="20" y1="25" x2="160" y2="85" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="suvBody3" x1="15" y1="20" x2="195" y2="95" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#F8FAFC"/>
-                    <stop offset="60%" stop-color="#E2E8F0"/>
+                    <stop offset="55%" stop-color="#E2E8F0"/>
                     <stop offset="100%" stop-color="#CBD5E1"/>
                   </linearGradient>
-                  <linearGradient id="glassGreenRear" x1="25" y1="28" x2="78" y2="56" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="suvGreen3" x1="16" y1="22" x2="46" y2="48" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#34D399"/>
                     <stop offset="100%" stop-color="#10B981"/>
                   </linearGradient>
                 </defs>
-                <ellipse cx="92" cy="93" rx="64" ry="6.5" fill="#CBD5E1" fill-opacity="0.7"/>
-                <circle cx="52" cy="79" r="14.5" fill="#0F172A"/>
-                <circle cx="52" cy="79" r="9" fill="#475569"/>
-                <circle cx="52" cy="79" r="4" fill="#E2E8F0"/>
-                <circle cx="136" cy="78" r="14.5" fill="#0F172A"/>
-                <circle cx="136" cy="78" r="9" fill="#475569"/>
-                <circle cx="136" cy="78" r="4" fill="#E2E8F0"/>
-                <path d="M22 70 C21 63, 25 56, 35 53 L56 49 L81 28 C86 24, 93 23, 101 23 L123 23 C128 23, 132 26, 136 31 L153 51 L162 55 C166 57, 168 62, 167 68 L164 76 L151 76 C150 66, 144 61, 136 61 C128 61, 122 66, 121 76 L67 76 C66 66, 60 61, 52 61 C44 61, 38 66, 37 76 L24 76 Z" fill="url(#carBodyRear)" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <ellipse cx="106" cy="107" rx="82" ry="7" fill="#CBD5E1" fill-opacity="0.75"/>
+                <rect x="174" y="80" width="12" height="19" rx="5" fill="#1E293B"/>
+                <path d="M16 74 L14 61 C14 55, 17 48, 22 44 L31 24 C34 20, 40 18, 48 18 L104 18 C111 18, 117 20, 123 25 L148 45 L178 49 C187 51, 193 56, 195 64 L196 77 C196 82, 192 86, 186 87 L156 89 L144 89 L72 91 L58 91 L22 87 C18 86, 16 82, 16 74 Z" fill="url(#suvBody3)" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M26 22 L33 17 L44 18" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M48 15.5 L103 15.5" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M24 87 C24 72, 33 65, 43 65 C53 65, 61 72, 61 89" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <path d="M111 89 C111 71, 121 63, 134 63 C147 63, 156 71, 156 89" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <path d="M61 86 L111 86 L111 90 L61 90 Z" fill="#1E293B"/>
                 <!-- Pare-brise & vitres latérales neutres -->
-                <path d="M99 28 L122 28 C125 28, 128 30, 130 33 L143 50 L108 50 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M62 50 L82 31 C84 29, 87 28, 91 28 L95 28 L104 50 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
-                <!-- LUNETTE ARRIÈRE EN VERT -->
-                <path d="M58 50 L78 30 L64 50 Z" fill="url(#glassGreenRear)" stroke="#047857" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M27 55 L54 49 L54 57 L26 62 Z" fill="url(#glassGreenRear)" stroke="#047857" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M68 35 L62 47" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-                <path d="M105 50 L103 75" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M74 50 L72 75" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M35 55 L154 53" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
-                <rect x="109" y="55" width="9" height="2.8" rx="1.4" fill="#64748B"/>
-                <rect x="78" y="55" width="9" height="2.8" rx="1.4" fill="#64748B"/>
-                <path d="M152 54 L164 58 L158 63 L149 59 Z" fill="#FDE047" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                <path d="M24 56 L31 56 L30 62 L23 62 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M107 23 L121 23 C125 23, 129 25, 133 29 L167 48 L122 50 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M77 49 L79 23 L101 23 L114 49 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M47 49 L50 23 L74 23 L73 49 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
+                <!-- LUNETTE ARRIÈRE EN VERT (hayon + custode arrière) -->
+                <path d="M21 44 L31 24 L45 23 L43 48 Z" fill="url(#suvGreen3)" stroke="#047857" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M28 29 L24 42" stroke="#ECFDF5" stroke-width="1.7" stroke-linecap="round" opacity="0.85"/>
+                <path d="M112 46 L122 44 L123 50 L113 51 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M23 51 L117 51" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M115 51 L113 85" stroke="#0F172A" stroke-width="1.4"/>
+                <path d="M75 49 L73 85" stroke="#0F172A" stroke-width="1.4"/>
+                <rect x="82" y="56" width="9" height="2.6" rx="1.3" fill="#64748B"/>
+                <rect x="52" y="56" width="8" height="2.6" rx="1.3" fill="#64748B"/>
+                <path d="M166 57 L191 56 L193 68 L168 71 Z" fill="#1E293B" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M170 61 L190 60 M171 65 L190 64" stroke="#64748B" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M144 52 L166 53 L163 59 L142 57 Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M188 52 L195 54 L194 58 L187 56 Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M166 78 L192 76 L190 83 L165 85 Z" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M16 49 L24 49 L23 56 L15 56 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="42" cy="87" r="14.5" fill="#0F172A"/>
+                <circle cx="42" cy="87" r="9.5" fill="#64748B"/>
+                <circle cx="42" cy="87" r="4" fill="#F8FAFC"/>
+                <circle cx="134" cy="88" r="16" fill="#0F172A"/>
+                <circle cx="134" cy="88" r="10.5" fill="#64748B"/>
+                <circle cx="134" cy="88" r="4.5" fill="#F8FAFC"/>
               </svg>
               <span class="mt-1 text-xs sm:text-sm font-extrabold text-slate-900">Lunette arrière</span>
             </button>
 
-            <!-- 4. Toit panoramique (3/4 avant) -->
+            <!-- 4. Toit panoramique (SUV récent 3/4 avant droit) -->
             <button type="button" onclick="selectVitrage('Toit panoramique', this)" class="vitrage-card group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-slate-300 transition text-center">
-              <svg class="w-28 h-20 sm:w-32 sm:h-24" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg class="w-32 h-24 sm:w-36 sm:h-28" viewBox="0 0 210 125" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                  <linearGradient id="carBodyRoof" x1="20" y1="25" x2="160" y2="85" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="suvBody4" x1="15" y1="20" x2="195" y2="95" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#F8FAFC"/>
-                    <stop offset="60%" stop-color="#E2E8F0"/>
+                    <stop offset="55%" stop-color="#E2E8F0"/>
                     <stop offset="100%" stop-color="#CBD5E1"/>
                   </linearGradient>
-                  <linearGradient id="glassGreenRoof" x1="84" y1="25" x2="124" y2="32" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="suvGreen4" x1="48" y1="16" x2="112" y2="23" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#34D399"/>
                     <stop offset="100%" stop-color="#10B981"/>
                   </linearGradient>
                 </defs>
-                <ellipse cx="92" cy="93" rx="64" ry="6.5" fill="#CBD5E1" fill-opacity="0.7"/>
-                <circle cx="52" cy="79" r="14.5" fill="#0F172A"/>
-                <circle cx="52" cy="79" r="9" fill="#475569"/>
-                <circle cx="52" cy="79" r="4" fill="#E2E8F0"/>
-                <circle cx="136" cy="78" r="14.5" fill="#0F172A"/>
-                <circle cx="136" cy="78" r="9" fill="#475569"/>
-                <circle cx="136" cy="78" r="4" fill="#E2E8F0"/>
-                <path d="M22 70 C21 63, 25 56, 35 53 L56 49 L81 28 C86 24, 93 23, 101 23 L123 23 C128 23, 132 26, 136 31 L153 51 L162 55 C166 57, 168 62, 167 68 L164 76 L151 76 C150 66, 144 61, 136 61 C128 61, 122 66, 121 76 L67 76 C66 66, 60 61, 52 61 C44 61, 38 66, 37 76 L24 76 Z" fill="url(#carBodyRoof)" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <ellipse cx="106" cy="107" rx="82" ry="7" fill="#CBD5E1" fill-opacity="0.75"/>
+                <rect x="174" y="80" width="12" height="19" rx="5" fill="#1E293B"/>
+                <path d="M16 74 L14 61 C14 55, 17 48, 22 44 L31 24 C34 20, 40 18, 48 18 L104 18 C111 18, 117 20, 123 25 L148 45 L178 49 C187 51, 193 56, 195 64 L196 77 C196 82, 192 86, 186 87 L156 89 L144 89 L72 91 L58 91 L22 87 C18 86, 16 82, 16 74 Z" fill="url(#suvBody4)" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M26 22 L33 17 L44 18" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                 <!-- TOIT PANORAMIQUE EN VERT -->
-                <path d="M87 25.5 L122 25.5 L118 31 L82 31 Z" fill="url(#glassGreenRoof)" stroke="#047857" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M93 28 L112 28" stroke="#ECFDF5" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+                <path d="M47 16 L108 16 L114 21.5 L45 21.5 Z" fill="url(#suvGreen4)" stroke="#047857" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M56 18.5 L98 18.5" stroke="#ECFDF5" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+                <path d="M24 87 C24 72, 33 65, 43 65 C53 65, 61 72, 61 89" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <path d="M111 89 C111 71, 121 63, 134 63 C147 63, 156 71, 156 89" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <path d="M61 86 L111 86 L111 90 L61 90 Z" fill="#1E293B"/>
                 <!-- Vitres neutres -->
-                <path d="M99 33 L122 33 C125 33, 128 34, 130 36 L141 50 L108 50 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M62 50 L80 33 L95 33 L104 50 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M38 53 L58 50 L58 56 L36 59 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
-                <path d="M105 50 L103 75" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M74 50 L72 75" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M35 55 L154 53" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
-                <rect x="109" y="55" width="9" height="2.8" rx="1.4" fill="#64748B"/>
-                <rect x="78" y="55" width="9" height="2.8" rx="1.4" fill="#64748B"/>
-                <path d="M152 54 L164 58 L158 63 L149 59 Z" fill="#FDE047" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                <path d="M24 56 L31 56 L30 62 L23 62 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M107 24 L121 24 C125 24, 129 26, 133 30 L167 48 L122 50 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M77 49 L79 24 L101 24 L114 49 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M47 49 L50 24 L74 24 L73 49 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M27 45 L34 26 L45 24 L43 48 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M112 46 L122 44 L123 50 L113 51 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M23 51 L117 51" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M115 51 L113 85" stroke="#0F172A" stroke-width="1.4"/>
+                <path d="M75 49 L73 85" stroke="#0F172A" stroke-width="1.4"/>
+                <rect x="82" y="56" width="9" height="2.6" rx="1.3" fill="#64748B"/>
+                <rect x="52" y="56" width="8" height="2.6" rx="1.3" fill="#64748B"/>
+                <path d="M166 57 L191 56 L193 68 L168 71 Z" fill="#1E293B" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M170 61 L190 60 M171 65 L190 64" stroke="#64748B" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M144 52 L166 53 L163 59 L142 57 Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M188 52 L195 54 L194 58 L187 56 Z" fill="#FEF08A" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M166 78 L192 76 L190 83 L165 85 Z" fill="#94A3B8" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M16 49 L24 49 L23 56 L15 56 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="42" cy="87" r="14.5" fill="#0F172A"/>
+                <circle cx="42" cy="87" r="9.5" fill="#64748B"/>
+                <circle cx="42" cy="87" r="4" fill="#F8FAFC"/>
+                <circle cx="134" cy="88" r="16" fill="#0F172A"/>
+                <circle cx="134" cy="88" r="10.5" fill="#64748B"/>
+                <circle cx="134" cy="88" r="4.5" fill="#F8FAFC"/>
               </svg>
               <span class="mt-1 text-xs sm:text-sm font-extrabold text-slate-900">Toit panoramique</span>
             </button>
@@ -465,13 +518,13 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom & Prénom</label>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom & Prénom <span class="text-emerald-600">(obligatoire)</span></label>
           <input type="text" id="p-nom" required placeholder="Ex: Julien Moreau" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone</label>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Téléphone <span class="text-emerald-600">(obligatoire)</span></label>
             <input type="tel" id="p-tel" required placeholder="06 12 34 56 78" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
