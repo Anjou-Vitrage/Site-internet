@@ -281,6 +281,107 @@
       </div>
 
       <form id="prospect-form" onsubmit="submitProspect(event)" class="space-y-4">
+        <!-- CHOIX VISUEL DE LA VITRE ENDOMMAGÉE -->
+        <div class="bg-white border border-slate-300 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-xs font-bold uppercase text-slate-700">Quelle vitre est endommagée ? *</label>
+            <span id="vitrage-badge" class="text-xs font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">Pare-brise</span>
+          </div>
+          <input type="hidden" id="p-vitrage" value="Pare-brise" />
+
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Pare-brise -->
+            <button type="button" onclick="selectVitrage('Pare-brise', this)" class="vitrage-card active group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/60 shadow-xs transition text-center">
+              <svg class="w-24 h-16 sm:w-28 sm:h-20" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Carrosserie -->
+                <path d="M18 56 L22 44 L45 38 L66 23 L103 23 L121 38 L125 54 L117 61 L24 61 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Pare-brise mis en évidence -->
+                <path d="M47 38 L66 25 L82 25 L66 40 Z" fill="#38BDF8" fill-opacity="0.7" stroke="#0284C7" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Vitre latérale avant -->
+                <path d="M70 40 L85 25 L97 25 L97 40 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Vitre latérale arrière -->
+                <path d="M100 25 L105 25 L117 37 L100 39 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Capot / Phare / Calandre -->
+                <path d="M22 45 L46 40 L65 42" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                <ellipse cx="26" cy="49" rx="4.5" ry="2.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6"/>
+                <rect x="34" y="53" width="12" height="4" rx="1.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.5"/>
+                <!-- Roues -->
+                <circle cx="52" cy="61" r="10.5" fill="#334155" stroke="#0F172A" stroke-width="2.2"/>
+                <circle cx="52" cy="61" r="4.5" fill="#E2E8F0"/>
+                <circle cx="107" cy="59" r="9.5" fill="#334155" stroke="#0F172A" stroke-width="2.2"/>
+                <circle cx="107" cy="59" r="4" fill="#E2E8F0"/>
+              </svg>
+              <span class="mt-1.5 text-xs sm:text-sm font-extrabold text-slate-900">Pare-brise</span>
+            </button>
+
+            <!-- Vitre latérale -->
+            <button type="button" onclick="selectVitrage('Vitre latérale', this)" class="vitrage-card group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-slate-300 transition text-center">
+              <svg class="w-24 h-16 sm:w-28 sm:h-20" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 56 L22 44 L45 38 L66 23 L103 23 L121 38 L125 54 L117 61 L24 61 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Pare-brise neutre -->
+                <path d="M47 38 L66 25 L82 25 L66 40 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Vitres latérales mises en évidence -->
+                <path d="M70 40 L85 25 L97 25 L97 40 Z" fill="#38BDF8" fill-opacity="0.75" stroke="#0284C7" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M100 25 L105 25 L117 37 L100 39 Z" fill="#38BDF8" fill-opacity="0.75" stroke="#0284C7" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M22 45 L46 40 L65 42" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                <ellipse cx="26" cy="49" rx="4.5" ry="2.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6"/>
+                <rect x="34" y="53" width="12" height="4" rx="1.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.5"/>
+                <circle cx="52" cy="61" r="10.5" fill="#334155" stroke="#0F172A" stroke-width="2.2"/>
+                <circle cx="52" cy="61" r="4.5" fill="#E2E8F0"/>
+                <circle cx="107" cy="59" r="9.5" fill="#334155" stroke="#0F172A" stroke-width="2.2"/>
+                <circle cx="107" cy="59" r="4" fill="#E2E8F0"/>
+              </svg>
+              <span class="mt-1.5 text-xs sm:text-sm font-extrabold text-slate-900">Vitre latérale</span>
+            </button>
+
+            <!-- Lunette arrière -->
+            <button type="button" onclick="selectVitrage('Lunette arrière', this)" class="vitrage-card group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-slate-300 transition text-center">
+              <svg class="w-24 h-16 sm:w-28 sm:h-20" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Vue arrière 3/4 -->
+                <path d="M20 54 L24 38 L42 23 L79 23 L100 38 L120 44 L123 56 L116 61 L25 61 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Lunette arrière mise en évidence -->
+                <path d="M27 37 L43 25 L62 25 L49 39 Z" fill="#38BDF8" fill-opacity="0.75" stroke="#0284C7" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Vitres latérales côté droit -->
+                <path d="M66 25 L78 25 L94 39 L54 39 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Feu arrière -->
+                <ellipse cx="25" cy="45" rx="4" ry="2.5" fill="#FCA5A5" stroke="#0F172A" stroke-width="1.5"/>
+                <!-- Roues -->
+                <circle cx="48" cy="60" r="10" fill="#334155" stroke="#0F172A" stroke-width="2.2"/>
+                <circle cx="48" cy="60" r="4.2" fill="#E2E8F0"/>
+                <circle cx="102" cy="60" r="10" fill="#334155" stroke="#0F172A" stroke-width="2.2"/>
+                <circle cx="102" cy="60" r="4.2" fill="#E2E8F0"/>
+              </svg>
+              <span class="mt-1.5 text-xs sm:text-sm font-extrabold text-slate-900">Lunette arrière</span>
+            </button>
+
+            <!-- Toit panoramique -->
+            <button type="button" onclick="selectVitrage('Toit panoramique', this)" class="vitrage-card group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-slate-300 transition text-center">
+              <svg class="w-24 h-16 sm:w-28 sm:h-20" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 56 L22 44 L45 38 L66 23 L103 23 L121 38 L125 54 L117 61 L24 61 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Toit panoramique mis en évidence -->
+                <path d="M68 23 L101 23 L95 28 L63 28 Z" fill="#38BDF8" fill-opacity="0.85" stroke="#0284C7" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Pare-brise neutre -->
+                <path d="M47 38 L64 27 L80 27 L66 40 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <!-- Vitres latérales neutres -->
+                <path d="M70 40 L83 28 L97 28 L97 40 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M100 28 L105 28 L117 37 L100 39 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M22 45 L46 40 L65 42" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+                <ellipse cx="26" cy="49" rx="4.5" ry="2.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6"/>
+                <circle cx="52" cy="61" r="10.5" fill="#334155" stroke="#0F172A" stroke-width="2.2"/>
+                <circle cx="52" cy="61" r="4.5" fill="#E2E8F0"/>
+                <circle cx="107" cy="59" r="9.5" fill="#334155" stroke="#0F172A" stroke-width="2.2"/>
+                <circle cx="107" cy="59" r="4" fill="#E2E8F0"/>
+              </svg>
+              <span class="mt-1.5 text-xs sm:text-sm font-extrabold text-slate-900">Toit panoramique</span>
+            </button>
+          </div>
+
+          <!-- Bouton Je ne sais pas -->
+          <button type="button" onclick="selectVitrage('Je ne sais pas', this)" class="vitrage-card w-full py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-xs sm:text-sm font-bold text-slate-700 transition">
+            Je ne sais pas
+          </button>
+        </div>
+
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nom & Prénom *</label>
           <input type="text" id="p-nom" required placeholder="Ex: Julien Moreau" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
@@ -297,15 +398,22 @@
           </div>
         </div>
 
+        <!-- VÉHICULE ET IMMATRICULATION DISSOCIÉS -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Véhicule & Immatriculation *</label>
-            <input type="text" id="p-vehicule" required placeholder="Ex: Renault Clio — AB-123-CD" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Modèle du véhicule *</label>
+            <input type="text" id="p-vehicule" required placeholder="Ex: Renault Clio 5, Peugeot 3008..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Assurance</label>
-            <input type="text" id="p-assurance" placeholder="Ex: Macif, AXA, MAIF, Matmut..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Immatriculation *</label>
+            <input type="text" id="p-plaque" required maxlength="11" oninput="formatPlaqueInput(this)" placeholder="AB-123-CD ou 1234-AB-49" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-extrabold uppercase tracking-wider outline-none focus:ring-2 focus:ring-blue-500" />
+            <p class="text-[11px] text-slate-500 mt-1">Format actuel (AA-123-AA) ou première main (1234-AA-49)</p>
           </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Compagnie d'assurance</label>
+          <input type="text" id="p-assurance" placeholder="Ex: Macif, AXA, MAIF, Matmut, Allianz..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <!-- BLOC FRANCHISE -->
@@ -383,7 +491,7 @@
       <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-2">
         <h3 class="text-base font-extrabold text-slate-900">Quelle est la différence entre un réparateur agréé et un réparateur non agréé ?</h3>
         <p class="text-sm text-slate-700 leading-relaxed">
-          Un réparateur agréé a signé des contrats avec certaines compagnies d'assurance : ils ont des accords avec elles et donnent même parfois davantage que nous sur un dossier pour s'inscrire dans ces partenariats. De notre côté, chez <strong>ANJOU VITRAGE</strong>, nous n'avons pas de contrats d'agrément : personne ne nous donne de rendez-vous, c'est nous qui donnons directement aux clients avec notre offre et notre service en toute liberté.
+          Bien cordialement, un réparateur agréé a signé des contrats avec certaines compagnies d'assurance : ils ont des accords avec elles et donnent même parfois davantage que nous sur un dossier pour s'inscrire dans ces partenariats. De notre côté, chez <strong>ANJOU VITRAGE</strong>, nous n'avons pas de contrats d'agrément : personne ne nous donne de rendez-vous, c'est nous qui donnons directement aux clients avec notre offre et notre service en toute liberté.
         </p>
       </div>
 
@@ -555,6 +663,54 @@
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNycnJ2eGN4eHpnY3Rtbnl1aHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNzEzNzcsImV4cCI6MjExMTY0NzM3N30.xiaLtRuX0YhyTGC4hbIY8dyxZys30-YjJ9VpYWKpAZU";
     const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
+    function selectVitrage(label, btn) {
+      document.getElementById('p-vitrage').value = label;
+      const badge = document.getElementById('vitrage-badge');
+      if (badge) badge.textContent = label;
+
+      document.querySelectorAll('.vitrage-card').forEach(el => {
+        el.classList.remove('border-blue-600', 'bg-blue-50/60', 'shadow-xs', 'text-blue-900');
+        el.classList.add('border-slate-200', 'bg-slate-50/60');
+      });
+
+      if (btn) {
+        btn.classList.remove('border-slate-200', 'bg-slate-50/60');
+        btn.classList.add('border-blue-600', 'bg-blue-50/60', 'shadow-xs');
+      }
+    }
+
+    function formatPlaqueInput(input) {
+      const clean = (input.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!clean) {
+        input.value = '';
+        return;
+      }
+
+      // Cas 1 : Plaque première main / ancien système FNI (commence par 1 à 4 chiffres + 1 à 3 lettres + 2 chiffres/dept)
+      if (/^\d/.test(clean)) {
+        const match = clean.match(/^(\d{1,4})([A-Z]{0,3})([A-Z0-9]{0,2})/);
+        if (match) {
+          let res = match[1];
+          if (match[2]) res += '-' + match[2];
+          if (match[3]) res += '-' + match[3];
+          input.value = res;
+          return;
+        }
+      }
+
+      // Cas 2 : Plaque actuelle SIV (2 lettres + 3 chiffres + 2 lettres : AA-123-AA)
+      const sivMatch = clean.match(/^([A-Z]{1,2})(\d{0,3})([A-Z]{0,2})/);
+      if (sivMatch) {
+        let res = sivMatch[1];
+        if (sivMatch[2]) res += '-' + sivMatch[2];
+        if (sivMatch[3]) res += '-' + sivMatch[3];
+        input.value = res;
+        return;
+      }
+
+      input.value = clean;
+    }
+
     function toggleFranchiseMontant() {
       const selected = document.querySelector('input[name="franchise_type"]:checked')?.value;
       const wrapper = document.getElementById('franchise-montant-wrapper');
@@ -567,31 +723,22 @@
       }
     }
 
-    function extractPlaqueAndVehicule(raw) {
-      const text = (raw || '').trim();
-      const sivMatch = text.match(/\b([A-Z]{2}[\s\-]?\d{3}[\s\-]?[A-Z]{2})\b/i);
-      const oldMatch = text.match(/\b(\d{1,4}[\s\-]?[A-Z]{1,3}[\s\-]?[A-Z0-9]{2})\b/i);
-      const found = sivMatch || oldMatch;
-      if (!found) return { vehicule: text, plaque: '' };
-      const plaque = found[1].toUpperCase().replace(/\s+/g, '-');
-      const vehicule = text.replace(found[0], '').replace(/^[\s\-—–,]+|[\s\-—–,]+$/g, '').trim() || text;
-      return { vehicule, plaque };
-    }
-
     async function submitProspect(e) {
       e.preventDefault();
       const btn = document.getElementById('p-submit-btn');
       const statusEl = document.getElementById('p-status');
 
+      const vitrage = document.getElementById('p-vitrage').value.trim() || "Pare-brise";
       const nom = document.getElementById('p-nom').value.trim();
       const tel = document.getElementById('p-tel').value.trim();
       const email = document.getElementById('p-email').value.trim();
-      const vehiculeRaw = document.getElementById('p-vehicule').value.trim();
+      const vehicule = document.getElementById('p-vehicule').value.trim();
+      const plaqueInput = document.getElementById('p-plaque');
+      formatPlaqueInput(plaqueInput);
+      const plaque = plaqueInput.value.trim();
       const assurance = document.getElementById('p-assurance').value.trim();
       const adresse = document.getElementById('p-adresse').value.trim();
       const notes = document.getElementById('p-notes').value.trim();
-
-      const { vehicule, plaque } = extractPlaqueAndVehicule(vehiculeRaw);
 
       const franchiseType = document.querySelector('input[name="franchise_type"]:checked')?.value;
       const franchiseMontantRaw = document.getElementById('p-franchise-montant').value.trim().replace(',', '.');
@@ -610,6 +757,7 @@
 
       const resumeNotes = [
         "🌟 PROSPECT SITE INTERNET",
+        `Vitrage : ${vitrage}`,
         franchiseInfo,
         notes
       ].filter(Boolean).join(" | ");
@@ -636,6 +784,8 @@
         statusEl.textContent = "✅ Votre demande est bien enregistrée ! Notre équipe vous recontacte très rapidement au " + tel + " pour vous confirmer votre offre (100 € à 300 € en chèque cadeau) et votre créneau.";
         statusEl.className = "text-sm font-semibold rounded-xl p-3.5 border bg-emerald-50 border-emerald-300 text-emerald-900";
         document.getElementById('prospect-form').reset();
+        const firstCard = document.querySelector('.vitrage-card');
+        selectVitrage('Pare-brise', firstCard);
         toggleFranchiseMontant();
       } catch (err) {
         console.error(err);
