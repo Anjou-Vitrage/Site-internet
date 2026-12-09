@@ -298,176 +298,34 @@
       </div>
 
       <form id="prospect-form" onsubmit="submitProspect(event)" novalidate class="space-y-4">
-        <!-- CHOIX VISUEL DE LA VITRE ENDOMMAGÉE -->
+        <!-- CHOIX MULTIPLE DU VITRAGE ENDOMMAGÉ -->
         <div class="bg-white border border-slate-300 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <label class="block text-xs font-bold uppercase text-slate-700">Quelle vitre est endommagée ?</label>
-            <span id="vitrage-badge" class="text-xs font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-full">Pare-brise</span>
-          </div>
-          <input type="hidden" id="p-vitrage" value="Pare-brise" />
-
-          <div class="grid grid-cols-2 gap-3">
-            <!-- 1. Pare-brise -->
-            <button type="button" onclick="selectVitrage('Pare-brise', this)" class="vitrage-card active group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/50 shadow-xs transition text-center">
-              <svg class="w-32 h-24 sm:w-36 sm:h-28" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="paintBody1" x1="25" y1="30" x2="195" y2="95" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="55%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#94A3B8"/>
-                  </linearGradient>
-                  <linearGradient id="glassActive1" x1="112" y1="36" x2="164" y2="66" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#34D399"/>
-                    <stop offset="100%" stop-color="#059669"/>
-                  </linearGradient>
-                </defs>
-                <!-- Sol & ombre -->
-                <ellipse cx="110" cy="111" rx="86" ry="7" fill="#CBD5E1"/>
-                <!-- Roue arrière -->
-                <circle cx="58" cy="92" r="17" fill="#0F172A"/>
-                <circle cx="58" cy="92" r="11" fill="#475569"/>
-                <circle cx="58" cy="92" r="4.5" fill="#F1F5F9"/>
-                <!-- Roue avant -->
-                <circle cx="154" cy="92" r="17" fill="#0F172A"/>
-                <circle cx="154" cy="92" r="11" fill="#475569"/>
-                <circle cx="154" cy="92" r="4.5" fill="#F1F5F9"/>
-                <!-- Carrosserie profil 3/4 épuré -->
-                <path d="M24 82 C23 72, 27 64, 38 60 L66 55 L96 32 C102 28, 109 27, 118 27 L142 27 C148 27, 152 30, 157 36 L178 58 L192 63 C197 65, 199 70, 198 77 L195 89 L174 89 C172 77, 164 71, 154 71 C144 71, 136 77, 134 89 L78 89 C76 77, 68 71, 58 71 C48 71, 40 77, 38 89 L26 89 Z" fill="url(#paintBody1)" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
-                <!-- PARE-BRISE EN VERT -->
-                <path d="M115 32 L139 32 C143 32, 146 34, 149 38 L166 57 L128 59 Z" fill="url(#glassActive1)" stroke="#065F46" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M126 36 L138 55" stroke="#ECFDF5" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-                <!-- Vitres latérales neutres -->
-                <path d="M74 58 L97 35 C100 33, 103 32, 107 32 L111 32 L123 58 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M42 60 L69 56 L69 64 L40 68 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
-                <!-- Lignes de carrosserie -->
-                <path d="M38 63 L179 61" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M124 58 L121 88" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M87 57 L84 88" stroke="#0F172A" stroke-width="1.5"/>
-                <!-- Phare & feu -->
-                <path d="M177 61 L193 66 L186 72 L173 67 Z" fill="#FDE047" stroke="#0F172A" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M25 64 L34 64 L33 71 L24 71 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
-              <span class="mt-1 text-xs sm:text-sm font-extrabold text-slate-900">Pare-brise</span>
-            </button>
-
-            <!-- 2. Vitre latérale -->
-            <button type="button" onclick="selectVitrage('Vitre latérale', this)" class="vitrage-card group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-slate-300 transition text-center">
-              <svg class="w-32 h-24 sm:w-36 sm:h-28" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="paintBody2" x1="25" y1="30" x2="195" y2="95" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="55%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#94A3B8"/>
-                  </linearGradient>
-                  <linearGradient id="glassActive2" x1="42" y1="32" x2="123" y2="62" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#34D399"/>
-                    <stop offset="100%" stop-color="#059669"/>
-                  </linearGradient>
-                </defs>
-                <ellipse cx="110" cy="111" rx="86" ry="7" fill="#CBD5E1"/>
-                <circle cx="58" cy="92" r="17" fill="#0F172A"/>
-                <circle cx="58" cy="92" r="11" fill="#475569"/>
-                <circle cx="58" cy="92" r="4.5" fill="#F1F5F9"/>
-                <circle cx="154" cy="92" r="17" fill="#0F172A"/>
-                <circle cx="154" cy="92" r="11" fill="#475569"/>
-                <circle cx="154" cy="92" r="4.5" fill="#F1F5F9"/>
-                <path d="M24 82 C23 72, 27 64, 38 60 L66 55 L96 32 C102 28, 109 27, 118 27 L142 27 C148 27, 152 30, 157 36 L178 58 L192 63 C197 65, 199 70, 198 77 L195 89 L174 89 C172 77, 164 71, 154 71 C144 71, 136 77, 134 89 L78 89 C76 77, 68 71, 58 71 C48 71, 40 77, 38 89 L26 89 Z" fill="url(#paintBody2)" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
-                <!-- Pare-brise neutre -->
-                <path d="M115 32 L139 32 C143 32, 146 34, 149 38 L166 57 L128 59 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                <!-- VITRES LATÉRALES EN VERT -->
-                <path d="M74 58 L97 35 C100 33, 103 32, 107 32 L111 32 L123 58 Z" fill="url(#glassActive2)" stroke="#065F46" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M40 60 L69 56 L69 64 L38 68 Z" fill="url(#glassActive2)" stroke="#065F46" stroke-width="2.3" stroke-linejoin="round"/>
-                <path d="M90 38 L101 55" stroke="#ECFDF5" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-                <path d="M38 63 L179 61" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M124 58 L121 88" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M87 57 L84 88" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M177 61 L193 66 L186 72 L173 67 Z" fill="#FDE047" stroke="#0F172A" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M25 64 L34 64 L33 71 L24 71 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
-              <span class="mt-1 text-xs sm:text-sm font-extrabold text-slate-900">Vitre latérale</span>
-            </button>
-
-            <!-- 3. Lunette arrière -->
-            <button type="button" onclick="selectVitrage('Lunette arrière', this)" class="vitrage-card group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-slate-300 transition text-center">
-              <svg class="w-32 h-24 sm:w-36 sm:h-28" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="paintBody3" x1="25" y1="30" x2="195" y2="95" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="55%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#94A3B8"/>
-                  </linearGradient>
-                  <linearGradient id="glassActive3" x1="26" y1="33" x2="92" y2="64" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#34D399"/>
-                    <stop offset="100%" stop-color="#059669"/>
-                  </linearGradient>
-                </defs>
-                <ellipse cx="110" cy="111" rx="86" ry="7" fill="#CBD5E1"/>
-                <circle cx="58" cy="92" r="17" fill="#0F172A"/>
-                <circle cx="58" cy="92" r="11" fill="#475569"/>
-                <circle cx="58" cy="92" r="4.5" fill="#F1F5F9"/>
-                <circle cx="154" cy="92" r="17" fill="#0F172A"/>
-                <circle cx="154" cy="92" r="11" fill="#475569"/>
-                <circle cx="154" cy="92" r="4.5" fill="#F1F5F9"/>
-                <path d="M24 82 C23 72, 27 64, 38 60 L66 55 L96 32 C102 28, 109 27, 118 27 L142 27 C148 27, 152 30, 157 36 L178 58 L192 63 C197 65, 199 70, 198 77 L195 89 L174 89 C172 77, 164 71, 154 71 C144 71, 136 77, 134 89 L78 89 C76 77, 68 71, 58 71 C48 71, 40 77, 38 89 L26 89 Z" fill="url(#paintBody3)" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
-                <!-- Pare-brise & vitres latérales neutres -->
-                <path d="M115 32 L139 32 C143 32, 146 34, 149 38 L166 57 L128 59 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M74 58 L97 35 C100 33, 103 32, 107 32 L111 32 L123 58 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                <!-- LUNETTE ARRIÈRE EN VERT -->
-                <path d="M70 58 L94 34 L76 58 Z" fill="url(#glassActive3)" stroke="#065F46" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M30 63 L66 56 L66 65 L28 70 Z" fill="url(#glassActive3)" stroke="#065F46" stroke-width="2.3" stroke-linejoin="round"/>
-                <path d="M82 40 L75 55" stroke="#ECFDF5" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-                <path d="M38 63 L179 61" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M124 58 L121 88" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M87 57 L84 88" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M177 61 L193 66 L186 72 L173 67 Z" fill="#FDE047" stroke="#0F172A" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M25 64 L34 64 L33 71 L24 71 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
-              <span class="mt-1 text-xs sm:text-sm font-extrabold text-slate-900">Lunette arrière</span>
-            </button>
-
-            <!-- 4. Toit panoramique -->
-            <button type="button" onclick="selectVitrage('Toit panoramique', this)" class="vitrage-card group flex flex-col items-center justify-center p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50/60 hover:border-slate-300 transition text-center">
-              <svg class="w-32 h-24 sm:w-36 sm:h-28" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="paintBody4" x1="25" y1="30" x2="195" y2="95" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="55%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#94A3B8"/>
-                  </linearGradient>
-                  <linearGradient id="glassActive4" x1="98" y1="28" x2="145" y2="35" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#34D399"/>
-                    <stop offset="100%" stop-color="#059669"/>
-                  </linearGradient>
-                </defs>
-                <ellipse cx="110" cy="111" rx="86" ry="7" fill="#CBD5E1"/>
-                <circle cx="58" cy="92" r="17" fill="#0F172A"/>
-                <circle cx="58" cy="92" r="11" fill="#475569"/>
-                <circle cx="58" cy="92" r="4.5" fill="#F1F5F9"/>
-                <circle cx="154" cy="92" r="17" fill="#0F172A"/>
-                <circle cx="154" cy="92" r="11" fill="#475569"/>
-                <circle cx="154" cy="92" r="4.5" fill="#F1F5F9"/>
-                <path d="M24 82 C23 72, 27 64, 38 60 L66 55 L96 32 C102 28, 109 27, 118 27 L142 27 C148 27, 152 30, 157 36 L178 58 L192 63 C197 65, 199 70, 198 77 L195 89 L174 89 C172 77, 164 71, 154 71 C144 71, 136 77, 134 89 L78 89 C76 77, 68 71, 58 71 C48 71, 40 77, 38 89 L26 89 Z" fill="url(#paintBody4)" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
-                <!-- TOIT PANORAMIQUE EN VERT -->
-                <path d="M100 29 L142 29 L137 35 L95 35 Z" fill="url(#glassActive4)" stroke="#065F46" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M106 32 L130 32" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-                <!-- Vitres neutres -->
-                <path d="M115 37 L139 37 C143 37, 146 38, 149 41 L164 57 L128 59 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M74 58 L95 37 L111 37 L123 58 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
-                <path d="M42 60 L69 56 L69 64 L40 68 Z" fill="#94A3B8" fill-opacity="0.45" stroke="#334155" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M38 63 L179 61" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M124 58 L121 88" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M87 57 L84 88" stroke="#0F172A" stroke-width="1.5"/>
-                <path d="M177 61 L193 66 L186 72 L173 67 Z" fill="#FDE047" stroke="#0F172A" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M25 64 L34 64 L33 71 L24 71 Z" fill="#F87171" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
-              <span class="mt-1 text-xs sm:text-sm font-extrabold text-slate-900">Toit panoramique</span>
-            </button>
+            <label class="block text-xs font-bold uppercase text-slate-700">Quel vitrage est endommagé ?</label>
+            <span class="text-[11px] font-semibold text-slate-500">Plusieurs choix possibles</span>
           </div>
 
-          <!-- Bouton Je ne sais pas -->
-          <button type="button" onclick="selectVitrage('Je ne sais pas', this)" class="vitrage-card w-full py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-xs sm:text-sm font-bold text-slate-700 transition">
-            Je ne sais pas
-          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm font-bold">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 cursor-pointer transition">
+              <input type="checkbox" name="vitrage_choix" value="Pare-Brise" checked class="w-4 h-4 rounded accent-blue-600" />
+              <span class="text-slate-900">Pare-Brise</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 cursor-pointer transition">
+              <input type="checkbox" name="vitrage_choix" value="Vitre latérale" class="w-4 h-4 rounded accent-blue-600" />
+              <span class="text-slate-900">Vitre latérale</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 cursor-pointer transition">
+              <input type="checkbox" name="vitrage_choix" value="Vitre arrière" class="w-4 h-4 rounded accent-blue-600" />
+              <span class="text-slate-900">Vitre arrière</span>
+            </label>
+
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 cursor-pointer transition">
+              <input type="checkbox" name="vitrage_choix" value="Toit panoramique" class="w-4 h-4 rounded accent-blue-600" />
+              <span class="text-slate-900">Toit panoramique</span>
+            </label>
+          </div>
         </div>
 
         <div>
@@ -751,22 +609,6 @@
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNycnJ2eGN4eHpnY3Rtbnl1aHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNzEzNzcsImV4cCI6MjExMTY0NzM3N30.xiaLtRuX0YhyTGC4hbIY8dyxZys30-YjJ9VpYWKpAZU";
     const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-    function selectVitrage(label, btn) {
-      document.getElementById('p-vitrage').value = label;
-      const badge = document.getElementById('vitrage-badge');
-      if (badge) badge.textContent = label;
-
-      document.querySelectorAll('.vitrage-card').forEach(el => {
-        el.classList.remove('border-blue-600', 'bg-blue-50/50', 'shadow-xs');
-        el.classList.add('border-slate-200', 'bg-slate-50/60');
-      });
-
-      if (btn) {
-        btn.classList.remove('border-slate-200', 'bg-slate-50/60');
-        btn.classList.add('border-blue-600', 'bg-blue-50/50', 'shadow-xs');
-      }
-    }
-
     function formatPlaqueInput(input) {
       const clean = (input.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (!clean) {
@@ -816,7 +658,8 @@
       const btn = document.getElementById('p-submit-btn');
       const statusEl = document.getElementById('p-status');
 
-      const vitrage = document.getElementById('p-vitrage').value.trim() || "Pare-brise";
+      const vitragesSelectionnes = Array.from(document.querySelectorAll('input[name="vitrage_choix"]:checked')).map(el => el.value);
+      const vitrage = vitragesSelectionnes.length ? vitragesSelectionnes.join(', ') : "Non précisé";
       const nom = document.getElementById('p-nom').value.trim();
       const tel = document.getElementById('p-tel').value.trim();
       const email = document.getElementById('p-email').value.trim();
@@ -878,8 +721,6 @@
         statusEl.textContent = "✅ Votre demande est bien enregistrée ! Notre équipe vous recontacte très rapidement au " + tel + " pour vous confirmer votre offre (100 € à 300 € en chèque cadeau) et votre créneau.";
         statusEl.className = "text-sm font-semibold rounded-xl p-3.5 border bg-emerald-50 border-emerald-300 text-emerald-900";
         document.getElementById('prospect-form').reset();
-        const firstCard = document.querySelector('.vitrage-card');
-        selectVitrage('Pare-brise', firstCard);
         toggleFranchiseMontant();
       } catch (err) {
         console.error(err);
